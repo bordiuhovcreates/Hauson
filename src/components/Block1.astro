@@ -133,7 +133,7 @@ const { hero } = home;
     .block1__top { display: block; padding: var(--hero-top) var(--gutter) var(--hero-top-bottom); }
     .block1__lead { width: auto; margin-top: var(--hero-lead-top); }
     .block1__lead p { width: var(--hero-lead-text); white-space: normal; text-wrap: wrap; }
-    .block1__media { height: var(--hero-media-height); }
+    .block1__media { height: var(--hero-media-height); overflow: hidden; } /* збільшене фото не розширює сторінку */
     /* Фото їде разом із рамкою, а паралакс рухає сам браузер: скрипт на тачі відстає від пальця й фото смикається */
     .block1__photo { position: absolute; top: calc((var(--hero-media-height) - var(--hero-photo-height)) * var(--hero-media-position)); }
     .block1__dock { position: relative; }

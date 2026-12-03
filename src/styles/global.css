@@ -4,6 +4,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* Телефон: сторінка не зсувається вбік. Саме clip: hidden зламав би закріплені блоки */
+@media (max-width: 768px) {
+  html, body { overflow-x: clip; overscroll-behavior-x: none; }
+  html { touch-action: pan-y pinch-zoom; }
+}
 body {
   font-family: var(--font-main);
   font-size: var(--body-size);

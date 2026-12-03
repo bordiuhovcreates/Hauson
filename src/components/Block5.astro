@@ -63,6 +63,7 @@ const { catalog } = home;
   /* Мобільна версія (Figma 35:60): рівно 100svh, фон закріплений, каталоги їдуть разом із блоком */
   @media (max-width: 768px) {
     .photo-desktop, .for-desktop { display: none; }
+    .photo { overflow: hidden; } /* збільшене фото ширше за екран, не даємо йому розширювати сторінку */
     .photo-mobile { display: block; }
     .mockup { display: block; position: absolute; left: 0; top: var(--b5-m-mockup); width: 100%; height: auto; }
     .for-mobile { display: inline; }

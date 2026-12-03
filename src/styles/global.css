@@ -4,10 +4,13 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-/* Телефон: сторінка не зсувається вбік. Саме clip: hidden зламав би закріплені блоки */
+/* Телефон: сторінка не зсувається вбік. На body саме clip: hidden зламав би закріплені блоки */
 @media (max-width: 768px) {
-  html, body { overflow-x: clip; overscroll-behavior-x: none; }
-  html { touch-action: pan-y pinch-zoom; }
+  html, body { width: 100%; max-width: 100%; overscroll-behavior-x: none; }
+  html { overflow-x: hidden; }
+  body { overflow-x: clip; }
+  /* Палець рухає сторінку лише вгору-вниз, збільшення двома пальцями лишається */
+  *, *::before, *::after { touch-action: pan-y pinch-zoom; }
 }
 body {
   font-family: var(--font-main);

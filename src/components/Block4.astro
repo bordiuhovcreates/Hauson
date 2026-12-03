@@ -103,8 +103,8 @@ const values = (p: (typeof places.items)[number]) => [p.location, p.setting, p.p
   /* Мобільна версія: так само закріплений на екран, у колонку; вільну висоту забирає фото */
   @media (max-width: 768px) {
     .block4 { margin-bottom: var(--b4-top); }
-    .stage { height: 100dvh; }
-    .inner { display: flex; flex-direction: column; }
+    .stage { place-items: start center; }
+    .inner { display: flex; flex-direction: column; margin-top: var(--gutter); }
     .top, .info, .photo { position: relative; inset: auto; width: auto; }
     .top { display: block; flex: none; }
     .lead { width: auto; margin: var(--b4-m-gap) 0 0 var(--b4-title-col); }
@@ -131,11 +131,12 @@ const values = (p: (typeof places.items)[number]) => [p.location, p.setting, p.p
   }, { rootMargin: '100% 0px' });
   loader.observe(root);
 
+  const stage = root.querySelector<HTMLElement>('.stage')!; // стала висота: innerHeight на телефоні стрибає разом з панеллю
   let active = 0, sm: number | null = null, last = 0, done = NaN;
   function frame(time = 0) {
     requestAnimationFrame(frame);
     const k = 1 - Math.exp(-(time - last) / 90); last = time; // м'який доїзд, за часом, а не за кадрами
-    const sc = -root.getBoundingClientRect().top / innerHeight;
+    const sc = -root.getBoundingClientRect().top / stage.offsetHeight;
     sm = sm === null || Math.abs(sc - sm) < 0.0005 ? sc : sm + (sc - sm) * k;
     if (sm === done) return;
     done = sm;

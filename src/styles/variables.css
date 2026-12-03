@@ -337,6 +337,7 @@
     --hero-media-height: max(var(--hero-media-min), 100svh - var(--hero-media-top) - var(--hero-dock));
     --hero-media-position: 0.7;
     --hero-photo-height: calc(1.35 * var(--hero-media-height));
+    --hero-shift: calc(0.42 * var(--hero-media-height)); /* наскільки фото відстає від рамки */
     --hero-caption-bottom: calc(-5.4 * var(--u));
     --hero-button-top: calc(46 * var(--u));
     --hero-bottom: calc(20 * var(--u));
@@ -464,7 +465,7 @@
   .block4 {
     --u: min(100vw / 320, 100svh / 560, 1.5px);
     --gutter: min(20 * 100vw / 320, 30px);
-    --b4-height: calc(100dvh - 2 * var(--gutter));
+    --b4-height: calc(100svh - 2 * var(--gutter));
     --b4-top: calc(-1 * var(--gutter)); /* разом з полем екрана — рівно 100 px до сусідніх блоків */
     --b4-title: calc(25 * var(--u));
     --b4-title-col: calc(49 * var(--u));

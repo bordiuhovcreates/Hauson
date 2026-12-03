@@ -46,7 +46,9 @@ function initAnimations() {
     });
   });
 
+  const mobile = window.matchMedia('(max-width: 768px)').matches;
   gsap.utils.toArray('[data-parallax="deep"]').forEach((img) => {
+    if (mobile && img.dataset.parallaxMobile === 'css') return; // на телефоні рухає браузер, див. Block1
     const photo = img.parentElement;
     const frame = photo.parentElement;
     const zoom = 1.12;

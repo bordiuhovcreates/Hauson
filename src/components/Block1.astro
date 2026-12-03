@@ -17,7 +17,7 @@ const { hero } = home;
   <div class="block1__media">
     {hero.image && (
       <div class="block1__photo">
-        <img data-parallax="deep" src={url(hero.image)} alt={hero.imageAlt} width="2752" height="1536" fetchpriority="high" />
+        <img data-parallax="deep" data-parallax-mobile="css" style="animation-timeline: scroll(root block)" src={url(hero.image)} alt={hero.imageAlt} width="2752" height="1536" fetchpriority="high" />
       </div>
     )}
   </div>
@@ -134,6 +134,8 @@ const { hero } = home;
     .block1__lead { width: auto; margin-top: var(--hero-lead-top); }
     .block1__lead p { width: var(--hero-lead-text); white-space: normal; text-wrap: wrap; }
     .block1__media { height: var(--hero-media-height); }
+    /* Фото їде разом із рамкою, а паралакс рухає сам браузер: скрипт на тачі відстає від пальця й фото смикається */
+    .block1__photo { position: absolute; top: calc((var(--hero-media-height) - var(--hero-photo-height)) * var(--hero-media-position)); }
     .block1__dock { position: relative; }
     .block1__caption { left: var(--gutter); }
     .block1__bottom { display: block; }
@@ -145,6 +147,16 @@ const { hero } = home;
     .block1__feature p { width: auto !important; }
     .block1 .btn { width: 100%; }
   }
+  @media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .block1__photo img {
+        transform-origin: 50% 60%; animation: hero-parallax linear both;
+        /* animation-timeline — у style картинки: мініфікатор ламає його, зливаючи з animation */
+        animation-range: 0px calc(var(--hero-media-top) + var(--hero-media-height));
+      }
+    }
+  }
+  @keyframes hero-parallax { to { transform: translateY(var(--hero-shift)) scale(1.12); } }
   /* Планшет: переваги в три колонки */
   @media (min-width: 600px) and (max-width: 768px) {
     .block1__features { flex-direction: row; justify-content: space-between; margin-inline: 0; }

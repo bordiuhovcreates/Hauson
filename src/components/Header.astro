@@ -1,0 +1,68 @@
+---
+// Шапка з меню (Figma 0:10). Посилання меню ведуть до блоків за їх id.
+import settings from '../content/settings.json';
+import { url } from '../lib/url';
+
+const { logo, logoIcon, nav } = settings.header;
+const { phone } = settings.contacts;
+// На інших сторінках меню веде до блоків головної
+const trim = (p: string) => p.replace(/\/$/, '');
+const isHome = trim(Astro.url.pathname) === trim(url('/'));
+const anchor = (href: string) => (href.startsWith('#') && !isHome ? url('/') + href : href);
+---
+<header class="header">
+  <button type="button" class="header__burger" data-burger aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
+  <a href={url('/')} class="header__logo">
+    {logoIcon && <img src={url(logoIcon)} alt="" width="25" height="25" />}
+    <span>{logo}</span>
+  </a>
+  <nav class="header__nav" data-nav aria-label="Головне меню">
+    <ul role="list">
+      {nav.map((l) => <li><a class="u-link" href={anchor(l.href)}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} class="header__phone u-link">{phone}</a>
+  <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} class="header__call" aria-label={phone}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" /></svg></a>
+</header>
+
+<style>
+  .header {
+    display: flex; align-items: center; gap: var(--header-gap); height: var(--header-height);
+    margin-top: var(--header-top); padding-inline: var(--gutter);
+    letter-spacing: var(--tracking-text); white-space: nowrap;
+  }
+  .header__logo { display: flex; align-items: center; gap: var(--logo-gap); font-size: var(--logo-size); }
+  .header__logo img { width: var(--logo-icon); height: var(--logo-icon); }
+  .header__nav { flex: 1; }
+  .header__nav ul { display: flex; justify-content: space-between; font-size: var(--caption-size); }
+  .header__nav ul { position: relative; top: var(--text-shift); }
+  /* Середина літер і цифр точно по центру знака логотипа */
+  .header__logo span, .header__phone { position: relative; top: var(--header-text-shift); }
+  .header__phone { letter-spacing: var(--tracking-digits); font-size: var(--logo-size); }
+  .header__burger, .header__call { display: none; }
+
+  /* Мобільна шапка (Figma 26:29): бургер, логотип по центру, дзвінок */
+  @media (max-width: 768px) {
+    .header { position: relative; z-index: 51; display: grid; grid-template-columns: 1fr auto 1fr; }
+    .header__phone { display: none; }
+    .header__logo { grid-area: 1 / 2; }
+    .header__burger, .header__call { position: relative; grid-row: 1; color: var(--color-accent); }
+    .header__burger { grid-column: 1; justify-self: start; display: grid; align-content: space-between; width: var(--burger-width); height: var(--burger-height); }
+    .header__call { grid-column: 3; justify-self: end; display: block; width: var(--call-icon); height: var(--call-icon); }
+    .header__call svg { width: 100%; height: 100%; }
+    /* Зона натискання під палець */
+    .header__burger::before, .header__call::before { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; translate: -50% -50%; }
+    .header__burger i { height: var(--burger-line); background: currentcolor; transition: transform var(--duration) var(--ease), opacity var(--duration) var(--ease); }
+    :global(.nav-open) .header__burger i:nth-child(1) { transform: translateY(calc((var(--burger-height) - var(--burger-line)) / 2)) rotate(45deg); }
+    :global(.nav-open) .header__burger i:nth-child(2) { opacity: 0; }
+    :global(.nav-open) .header__burger i:nth-child(3) { transform: translateY(calc((var(--burger-height) - var(--burger-line)) / -2)) rotate(-45deg); }
+
+    .header__nav {
+      position: fixed; inset: 0; z-index: -1; padding: var(--nav-top) var(--gutter) var(--gutter); overflow-y: auto; background: var(--color-bg);
+      opacity: 0; visibility: hidden; transition: opacity var(--duration) var(--ease), visibility 0s var(--duration);
+    }
+    :global(.nav-open) .header__nav { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .header__nav ul { flex-direction: column; gap: var(--nav-gap); font-size: var(--nav-size); line-height: 1; font-weight: var(--weight-medium); letter-spacing: var(--tracking-heading); }
+    :global(html:has(body.nav-open)) { overflow: hidden; }
+  }
+</style>

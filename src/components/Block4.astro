@@ -1,0 +1,158 @@
+---
+// Блок 4 (Figma 0:162) — локації: блок закріплений, фото й дані змінюються по скролу
+import home from '../content/home.json';
+import settings from '../content/settings.json';
+import { url } from '../lib/url';
+const { places } = home;
+const labels = [places.labels.location, places.labels.setting, places.labels.purpose, places.labels.lifestyle];
+const values = (p: (typeof places.items)[number]) => [p.location, p.setting, p.purpose, p.lifestyle];
+---
+<section class="block4" id="block-4" style={`--b4-count: ${places.items.length}`}>
+  <div class="stage"><div class="inner">
+    <div class="top">
+      <h2 class="title">
+        <span class="line">{places.title} <span class="title-slash">{places.titleMark}</span></span>
+        <span class="line line--second">{places.titleSecond}</span>
+      </h2>
+      <div class="lead">
+        <p>{places.lead}</p>
+        <img src={url(settings.header.logoIcon)} alt="" width="25" height="25" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="info">
+      <div class="stack name">
+        {places.items.map((p, n) => (
+          <h3 class:list={['state', { on: n === 0 }]} data-state={n}>
+            {p.name.split('\n').map((text, i) => <span class="mask"><span class="roll" style={`--i: ${i}`}>{text}</span></span>)}
+          </h3>
+        ))}
+      </div>
+      <dl class="facts">
+        {labels.map((label, i) => (
+          <div>
+            <dt>{label}</dt>
+            <dd class="stack">
+              {places.items.map((p, n) => (
+                <span class:list={['state', { on: n === 0 }]} data-state={n}><span class="mask"><span class="roll" style={`--i: ${i + 1}`}>{values(p)[i]}</span></span></span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div class="stack">
+        {places.items.map((p, n) => <p class:list={['state', 'text', { on: n === 0 }]} data-state={n}>{p.text}</p>)}
+      </div>
+    </div>
+
+    <div class="photo">
+      {places.items.map((p) => (
+        <div class="layer"><div class="zoom"><img src={url(p.image)} alt={p.name.replace('\n', ' ')} width="2752" height="1536" loading="lazy" decoding="async" /></div></div>
+      ))}
+    </div>
+  </div></div>
+</section>
+
+<style>
+  .block4 { position: relative; margin-top: var(--b4-top); height: calc(100vh * (1 + var(--b4-count) * var(--b4-step))); scroll-margin-top: 0; letter-spacing: var(--tracking-body); }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+  .inner { position: relative; width: calc(100% - 2 * var(--gutter)); height: var(--b4-height); }
+
+  .top { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-end; }
+  .title { display: grid; gap: var(--b4-title-gap); font-size: var(--b4-title); line-height: var(--h2-lh); letter-spacing: var(--tracking-heading); white-space: nowrap; }
+  .line { position: relative; top: var(--text-shift); display: block; margin-left: var(--title-edge); }
+  .line--second { margin-left: calc(var(--b4-title-col) + var(--title-edge-d)); }
+  .lead { display: flex; justify-content: space-between; align-items: flex-start; flex: none; margin-bottom: var(--b4-lead-bottom); width: var(--line-width); }
+  .lead p { width: var(--b4-lead-text); font-size: var(--b4-body); line-height: var(--body-lh); text-align: justify; text-wrap: wrap; letter-spacing: var(--tracking-lead); }
+  .lead img { margin-top: var(--b4-icon-top); width: var(--b4-icon); height: var(--b4-icon); }
+
+  .info { position: absolute; left: 0; top: var(--b4-photo-top); bottom: 0; width: var(--b4-info-width); display: flex; flex-direction: column; justify-content: space-between; font-size: var(--b4-body); line-height: var(--body-lh); }
+  .stack { display: grid; }
+  .state { grid-area: 1 / 1; }
+  .name h3 { position: relative; top: var(--text-shift); font-size: var(--b4-name); line-height: 1; letter-spacing: var(--tracking-heading); white-space: nowrap; }
+  .facts { display: grid; gap: var(--b4-facts-gap); }
+  .facts > div { display: flex; justify-content: space-between; }
+  .facts dt { color: var(--color-text-muted); }
+  .facts .state { text-align: right; white-space: nowrap; }
+  .text { text-align: justify; text-align-last: justify; text-wrap: wrap; }
+
+  /* Рядки їдуть під маскою: старий угору, новий знизу */
+  .mask { display: block; overflow: hidden; padding-block: var(--b4-mask); margin-block: calc(var(--b4-mask) * -1); }
+  .roll { display: block; transform: translateY(130%); transition: transform var(--b4-fade) var(--ease-in-out) calc(var(--i) * 40ms); }
+  .on .roll { transform: none; }
+  .past .roll { transform: translateY(-130%); }
+  /* Назва: перший рядок однаковий і стоїть на місці, регіон акцентним кольором прокручується */
+  .name .mask:last-child:not(:first-child) { color: var(--color-accent); }
+  .name .mask:first-child:not(:last-child) .roll { transform: none; transition: none; }
+  .name .state:not(.on) .mask:first-child:not(:last-child) { visibility: hidden; }
+  .text { opacity: 0; visibility: hidden; transform: translateY(var(--b4-text-move)); transition: opacity .25s, transform .25s, visibility 0s .25s; }
+  .text.past { transform: translateY(calc(var(--b4-text-move) * -1)); }
+  .text.on { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease-out .25s, transform .5s ease-out .25s, visibility 0s .25s; }
+
+  .photo {
+    position: absolute; right: 0; bottom: 0; width: var(--b4-photo-width); height: var(--b4-photo-height); overflow: hidden; background: var(--color-bg-gray); --c: var(--b4-cut);
+    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+  }
+  /* Шторка згори вниз, як у Блоках 2 і 3; назад — так само вгору */
+  .layer { position: absolute; inset: 0; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: clip-path 1.3s var(--ease-curtain); }
+  .layer.open { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  .zoom { position: absolute; inset: 0; transform: scale(1.15); transition: transform 1.6s var(--ease-curtain); }
+  .open .zoom { transform: none; }
+  .layer img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Мобільна версія: так само закріплений на екран, у колонку; вільну висоту забирає фото */
+  @media (max-width: 768px) {
+    .block4 { margin-bottom: var(--b4-top); }
+    .stage { height: 100dvh; }
+    .inner { display: flex; flex-direction: column; }
+    .top, .info, .photo { position: relative; inset: auto; width: auto; }
+    .top { display: block; flex: none; }
+    .lead { width: auto; margin: var(--b4-m-gap) 0 0 var(--b4-title-col); }
+    .lead img { margin-top: 0; }
+    .photo { order: 1; flex: 1; min-height: 0; height: auto; margin-block: var(--b4-m-gap); }
+    .info { order: 2; flex: none; display: grid; gap: var(--b4-m-gap); }
+    .text { text-align-last: auto; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.block4')!;
+  const layers = [...root.querySelectorAll<HTMLElement>('.layer')], N = layers.length;
+  const photo = root.querySelector<HTMLElement>('.photo')!;
+  const states = [...root.querySelectorAll<HTMLElement>('.state')];
+  const css = getComputedStyle(root);
+  const STEP = Number(css.getPropertyValue('--b4-step')); // у висотах екрана
+
+  // Фото вантажимо за екран до появи блоку
+  const loader = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    loader.disconnect();
+    root.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+  }, { rootMargin: '100% 0px' });
+  loader.observe(root);
+
+  let active = 0, sm: number | null = null, last = 0, done = NaN;
+  function frame(time = 0) {
+    requestAnimationFrame(frame);
+    const k = 1 - Math.exp(-(time - last) / 90); last = time; // м'який доїзд, за часом, а не за кадрами
+    const sc = -root.getBoundingClientRect().top / innerHeight;
+    sm = sm === null || Math.abs(sc - sm) < 0.0005 ? sc : sm + (sc - sm) * k;
+    if (sm === done) return;
+    done = sm;
+    const pos = sm;
+    const now = Math.min(N - 1, Math.max(0, Math.floor(pos / STEP)));
+    // Перше фото розкривається, коли блок з'явився на екрані, наступні — за порогом скролу
+    if (photo.getBoundingClientRect().top < innerHeight * 0.8) layers[0].classList.add('open');
+    layers.forEach((el, i) => {
+      if (i) el.classList.toggle('open', i <= now);
+    });
+    if (now === active) return;
+    active = now;
+    states.forEach((el) => {
+      const n = Number(el.dataset.state);
+      el.classList.toggle('on', n === now);
+      el.classList.toggle('past', n < now);
+    });
+  }
+  frame();
+</script>

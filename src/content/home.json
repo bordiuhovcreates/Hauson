@@ -1,0 +1,294 @@
+{
+  "hero": {
+    "title": "modern homes",
+    "titleMark": "/",
+    "subtitle": "modern modular homes\ndesigned for comfort, efficiency,\nand timeless aesthetics.",
+    "mark": "®",
+    "image": "/images/hero-house-hd.webp",
+    "imageAlt": "Modern modular house with a wooden terrace",
+    "caption": "/ timeless comfort",
+    "features": [
+      {
+        "title": "energy\nefficiency",
+        "text": "save up to 50% on utilities\nwith advanced insulation\nand solar integration."
+      },
+      {
+        "title": "fast\nconstruction",
+        "text": "move in within 90 days\nthanks to precision\nmodular technology."
+      },
+      {
+        "title": "durable\nmaterials",
+        "text": "built to last with eco-\nfriendly panels and\nsteel framing."
+      }
+    ],
+    "button": "Discover Your Future Home",
+    "buttonHref": "#block-3"
+  },
+  "purpose": {
+    "title": "built with purpose",
+    "titleMark": "/",
+    "titleSecond": "designed for people",
+    "lead": "our homes combine modern engineering, refined aesthetics, and sustainable thinking — delivering comfort that lasts for decades.",
+    "items": [
+      {
+        "title": "smart\narchitecture",
+        "text": "each home is designed with intelligent spatial logic — open layouts, panoramic glazing, and optimal zoning that maximizes natural light and energy efficiency. every element has a purpose, ensuring your home feels spacious, functional, and beautifully balanced."
+      },
+      {
+        "title": "sustainable\nby design",
+        "text": "we build using eco-certified materials, low-emission insulation, and advanced ventilation systems that maintain perfect indoor air quality. energy-saving technologies reduce your carbon footprint and monthly costs, while preserving harmony with nature."
+      },
+      {
+        "title": "quick\nand precise\nconstruction",
+        "text": "our modular technology allows for 80% of the structure to be pre-fabricated in controlled conditions. this minimizes weather risks, speeds up assembly, and guarantees consistent quality — so your home is ready to move in within weeks, not years."
+      },
+      {
+        "title": "durability\nthat lasts",
+        "text": "every component undergoes rigorous quality testing — from structural panels to finishing materials. steel framing and weather-resistant coatings ensure long-term stability, while maintenance remains minimal even in challenging climates."
+      },
+      {
+        "title": "tailored for\nyour lifestyle",
+        "text": "we understand that every family is unique. choose from multiple layouts, facades, and material palettes to match your vision. whether it’s a cozy retreat or a spacious family residence — your home is crafted around your needs, not the other way around."
+      }
+    ],
+    "photos": [
+      {
+        "image": "/images/purpose-1.webp",
+        "alt": "Modular house with a terrace, front view"
+      },
+      {
+        "image": "/images/purpose-2.webp",
+        "alt": "Modular house on a wooden deck in the forest"
+      },
+      {
+        "image": "/images/purpose-3.webp",
+        "alt": "Modular house with a stone path"
+      },
+      {
+        "image": "/images/purpose-4.webp",
+        "alt": "Modular house in a pine forest"
+      }
+    ],
+    "pattern": "/images/logo-pattern.svg",
+    "stat": {
+      "number": "75",
+      "label": "houses were\nbuilt last year"
+    },
+    "cta": "let’s create\nyour home\ntogether"
+  },
+  "houses": {
+    "labels": {
+      "exterior": "Exterior",
+      "interior": "Interior",
+      "plan": "Watch planning",
+      "area": "area",
+      "dimensions": "dimensions",
+      "delivery": "delivery",
+      "installation": "installation",
+      "button": "Find out the cost"
+    },
+    "items": [
+      {
+        "name": "nordhaus 50,2 м2",
+        "text": "an energy-efficient single-storey home with a covered terrace and a bright open living area, designed for practical, comfortable and modern everyday living.",
+        "area": "50.2 m²",
+        "dimensions": "12.3 × 9.1 m",
+        "delivery": "30 days",
+        "installation": "3–5 days",
+        "plan": "/images/houses/nordhaus-2-plan.webp",
+        "planWidth": 203,
+        "exterior": [
+          "/images/houses/nordhaus-1-exterior.webp",
+          "/images/houses/nordhaus-3-front-right.webp",
+          "/images/houses/nordhaus-4-back.webp",
+          "/images/houses/nordhaus-5-terrace.webp"
+        ],
+        "interior": [
+          "/images/houses/nordhaus-6-living.webp",
+          "/images/houses/nordhaus-7-kitchen.webp",
+          "/images/houses/nordhaus-8-bedroom.webp",
+          "/images/houses/nordhaus-9-bathroom.webp"
+        ]
+      },
+      {
+        "name": "nordhaven 60 м2",
+        "text": "a modern single-storey home with high-quality insulation, climate control and quick placement. its thoughtful layout is suitable for daily living, work and rest.",
+        "area": "60 m²",
+        "dimensions": "11.8 × 8.1 m",
+        "delivery": "30 days",
+        "installation": "3–5 days",
+        "plan": "/images/houses/nordhaven-2-plan.webp",
+        "planWidth": 231,
+        "exterior": [
+          "/images/houses/nordhaven-1-exterior.webp",
+          "/images/houses/nordhaven-3-front-right.webp",
+          "/images/houses/nordhaven-4-back.webp",
+          "/images/houses/nordhaven-5-terrace.webp"
+        ],
+        "interior": [
+          "/images/houses/nordhaven-6-living.webp",
+          "/images/houses/nordhaven-7-kitchen.webp",
+          "/images/houses/nordhaven-8-bedroom.webp",
+          "/images/houses/nordhaven-9-bathroom.webp"
+        ]
+      },
+      {
+        "name": "urban loft 79 м2",
+        "text": "a compact modular studio home with an open kitchen and living room and a large covered terrace, designed for independent and comfortable modern living.",
+        "area": "79.3 m²",
+        "dimensions": "12.7 × 10.7 m",
+        "delivery": "30 days",
+        "installation": "3–5 days",
+        "plan": "/images/houses/urban-loft-2-plan.webp",
+        "planWidth": 221,
+        "exterior": [
+          "/images/houses/urban-loft-1-exterior.webp",
+          "/images/houses/urban-loft-3-front-left.webp",
+          "/images/houses/urban-loft-4-back.webp",
+          "/images/houses/urban-loft-5-terrace.webp"
+        ],
+        "interior": [
+          "/images/houses/urban-loft-6-living.webp",
+          "/images/houses/urban-loft-7-kitchen.webp",
+          "/images/houses/urban-loft-8-lounge.webp",
+          "/images/houses/urban-loft-9-bathroom.webp"
+        ]
+      },
+      {
+        "name": "nova one 175 м2",
+        "text": "a spacious two-level modular home with a separate office, a large studio and a long terrace with a hot tub, designed for comfortable everyday family living.",
+        "area": "175 m²",
+        "dimensions": "22.6 × 12.6 m",
+        "delivery": "30 days",
+        "installation": "3–5 days",
+        "plan": "/images/houses/nova-one-2-plan.webp",
+        "planWidth": 290,
+        "exterior": [
+          "/images/houses/nova-one-1-exterior.webp",
+          "/images/houses/nova-one-3-front-left.webp",
+          "/images/houses/nova-one-4-back.webp",
+          "/images/houses/nova-one-5-terrace.webp"
+        ],
+        "interior": [
+          "/images/houses/nova-one-6-living.webp",
+          "/images/houses/nova-one-7-kitchen.webp",
+          "/images/houses/nova-one-8-bedroom.webp",
+          "/images/houses/nova-one-9-bathroom.webp"
+        ]
+      }
+    ]
+  },
+  "places": {
+    "title": "see how",
+    "titleMark": "/",
+    "titleSecond": "modern living looks",
+    "lead": "real projects brought to life. each home reflects our philosophy of clarity, comfort, and innovation.",
+    "labels": {
+      "location": "location",
+      "setting": "setting",
+      "purpose": "purpose",
+      "lifestyle": "lifestyle"
+    },
+    "items": [
+      {
+        "name": "house in the\nkyiv region",
+        "location": "kyiv suburbs",
+        "setting": "forest setting",
+        "purpose": "private living",
+        "lifestyle": "work and rest",
+        "text": "a compact modular home designed for comfortable and independent living in the forest. its adaptable interior, modern construction methods and ready-to-use equipment make it a simple and practical solution for everyday use all year round.",
+        "image": "/images/houses/nordhaus-3-front-right.webp"
+      },
+      {
+        "name": "house in the\nlviv region",
+        "location": "south of lviv",
+        "setting": "hill country",
+        "purpose": "family home",
+        "lifestyle": "calm & quiet",
+        "text": "a bright single-storey modular home set among green hills. its panoramic glazing, warm natural materials and high-quality insulation keep the whole family warm and comfortable in every season and close to the beautiful landscape outside.",
+        "image": "/images/houses/nordhaven-3-front-right.webp"
+      },
+      {
+        "name": "house in the\nodesa region",
+        "location": "odesa coast",
+        "setting": "near the sea",
+        "purpose": "holiday living",
+        "lifestyle": "sea and rest",
+        "text": "an open modular studio home created for warm summer days by the water. its spacious shaded terrace, bright interior and durable finishes make it easy to slow down, welcome close friends and breathe in the fresh sea air every day.",
+        "image": "/images/houses/urban-loft-3-front-left.webp"
+      },
+      {
+        "name": "house in the\npoltava region",
+        "location": "near poltava",
+        "setting": "riverside area",
+        "purpose": "country home",
+        "lifestyle": "calm & family",
+        "text": "a generous two-level modular home close to the river. its separate office, bright studio and wide terrace offer each member of the family plenty of room for work, play and quiet evenings spent together by the water all year round.",
+        "image": "/images/houses/nova-one-3-front-left.webp"
+      }
+    ]
+  },
+  "catalog": {
+    "title": "get the full",
+    "titleMark": "/",
+    "titleSecond": "catalog",
+    "titleMobile": "get the",
+    "titleSecondMobile": "full catalog",
+    "text": "browse all models, floor plans, and specifications in one detailed guide.",
+    "button": "Download Now",
+    "file": "",
+    "note": "PDF, 25 MB",
+    "image": "/images/catalog.webp",
+    "imageMobile": "/images/catalog-mobile-bg.webp",
+    "mockupMobile": "/images/catalog-mobile-mockup.webp",
+    "imageAlt": "Hauson catalog of modern homes"
+  },
+  "final": {
+    "title": "let’s create",
+    "titleMark": "/",
+    "titleSecond": "your home together",
+    "lead": "ready to start your project? get in touch — we’ll help you choose the best solution.",
+    "text": "we would be happy to discuss your project, please contact us.",
+    "button": "Find out the cost"
+  },
+  "faqTitle": "Питання та відповіді",
+  "faq": [
+    {
+      "question": "Перше питання?",
+      "answer": "Відповідь на перше питання."
+    },
+    {
+      "question": "Друге питання?",
+      "answer": "Відповідь на друге питання."
+    }
+  ],
+  "contacts": {
+    "title": "find out the cost\nof the house",
+    "text": "fill in your contact details and we will contact you.",
+    "namePlaceholder": "enter your name",
+    "phonePlaceholder": "enter your phone number",
+    "button": "send request",
+    "consent": "by sending a request, you consent to the processing of information.",
+    "errorFields": "please enter your name and phone number",
+    "errorSend": "could not send the request. please try again or call us."
+  },
+  "thanks": {
+    "title": "thanks for request",
+    "titleMark": "/",
+    "text": "we will contact you shortly.",
+    "mark": "®",
+    "image": "/images/hero-house-hd.webp",
+    "imageAlt": "Modern modular house with a wooden terrace",
+    "button": "Back to site"
+  },
+  "notFound": {
+    "title": "page not found",
+    "titleMark": "/",
+    "mark": "®",
+    "code": "404",
+    "text": "this page doesn’t exist.",
+    "image": "/images/houses/urban-loft-4-back.webp",
+    "imageAlt": "Modern modular house",
+    "button": "Back to site"
+  }
+}

@@ -1,0 +1,586 @@
+/*
+  Змінні проєкту. Claude замінює ці значення змінними з вашого макета Figma:
+  кольори, стилі тексту, відступи. Нові кольори й розміри в коді не з'являються —
+  тільки через ці змінні.
+*/
+:root {
+  /* Автоскейл: 1 одиниця = 1 px макета 1920. Усі розміри множаться на неї */
+  --u: calc(100vw / 1920);
+
+  /* Кольори */
+  --color-accent: #6e7635;
+  --color-black: #151515;
+  --color-white: #ffffff;
+  --color-red: #ff3916;
+  --color-bg: #ffffff;
+  --color-bg-gray: #f3f3f3;
+  --color-gray-dark: #c0c0c0;
+  --color-gray-hover: #a3a3a3;
+  --color-text: #151515;
+  --color-text-muted: #c0c0c0;
+  --color-accent-dark: #5a612b;
+  --color-mute: #c3c0c3;
+  --color-photo-bg: #222222;
+  --color-overlay: rgba(0, 0, 0, 0.5);
+  --color-border: #c0c0c0;
+
+  /* Шрифти */
+  --font-main: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Стилі тексту: розмір / висота рядка / насиченість.
+     у пікселях макета 1920 */
+  --display-size: calc(168 * var(--u));
+  --display-lh: 0.88;
+  --h1-size: calc(168 * var(--u));
+  --h1-lh: 0.88;
+  --h2-size: calc(100 * var(--u));
+  --h2-lh: 0.88;
+  --h3-size: calc(50 * var(--u));
+  --h3-lh: 0.88;
+  --number-size: calc(100 * var(--u));
+  --logo-size: calc(24 * var(--u));
+  --body-size: calc(18 * var(--u));
+  --body-lh: 1.11;
+  --caption-size: calc(14 * var(--u));
+  --button-size: calc(16 * var(--u));
+  --label-size: calc(10 * var(--u));
+  --lead-size: calc(22 * var(--u));
+  --mark-size: calc(33 * var(--u));
+  --feature-size: calc(16 * var(--u));
+  /* Inter Tight вужчий і нижче посаджений, ніж HelveticaNeueCyr з макета:
+     інтервали (у макеті -5% і -3%) та зсув підібрані під ширину і базову лінію макета */
+  --tracking-heading: -0.02em;
+  --tracking-text: 0em;
+  --tracking-digits: -0.03em;
+  --text-shift: -0.102em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Відступи */
+  --space-0: calc(4 * var(--u));
+  --space-1: calc(10 * var(--u));
+  --space-2: calc(16 * var(--u));
+  --space-3: calc(20 * var(--u));
+  --space-4: calc(32 * var(--u));
+  --space-5: calc(60 * var(--u));
+  --space-6: calc(100 * var(--u));
+  --space-7: calc(120 * var(--u));
+  --section-gap: var(--space-7);
+
+  /* Сітка: 1920 px з полями 70 px */
+  --container: calc(1780 * var(--u));
+  --gutter: calc(70 * var(--u));
+  --line-width: calc(313 * var(--u)); /* від правої лінії абзаців до правого поля */
+
+  /* Радіуси: у макеті майже всі кути прямі */
+  --radius-s: calc(7 * var(--u));
+  --radius-m: 0;
+  --radius-l: 0;
+  --radius-pill: 0;
+
+  /* Анімації */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 0.3s;
+  --link-line: max(1px, 1 * var(--u)); /* смужка під посиланням */
+  --link-time: 0.45s;
+  --button-time: 0.6s; /* шторка й напис кнопки */
+  --ease-curtain: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Шапка */
+  --header-height: calc(27 * var(--u));
+  --header-top: calc(60 * var(--u));
+  --header-text-shift: 0.047em;
+  --header-gap: calc(160 * var(--u));
+  --logo-icon: calc(25 * var(--u));
+  --logo-gap: calc(12 * var(--u));
+
+  /* Кнопка */
+  --button-width: calc(313 * var(--u));
+  --button-height: calc(74 * var(--u));
+  --button-cut: calc(21.3 * var(--u));
+
+  /* Блок 1 */
+  --hero-lead-width: calc(429 * var(--u));
+  --hero-media-position: 0.46;
+  --hero-media-top: calc(311 * var(--u));
+  --hero-media-height: max(var(--hero-media-min), 100svh - 459 * var(--u));
+  --hero-photo-height: max(1072 * var(--u), var(--hero-media-height));
+  --hero-cut: var(--gutter);
+  --hero-media-min: calc(320 * var(--u));
+  --hero-bottom: calc(27 * var(--u));
+  --hero-button-top: calc(47 * var(--u));
+  --hero-features-bottom: calc(-4.7 * var(--u));
+  --hero-caption-bottom: calc(-20 * var(--u));
+  --hero-feature-width: calc(320 * var(--u));
+  --hero-feature-gap: calc(130 * var(--u));
+  --hero-feature-text-1: calc(179 * var(--u));
+  --hero-feature-text-2: calc(166 * var(--u));
+  --hero-feature-text-3: calc(149 * var(--u));
+  --slash-width: calc(26 * var(--u));
+  --slash-height: calc(50 * var(--u));
+  /* Слеш заголовка: форма літери з макета */
+  --title-edge: -0.051em; /* поле літери m, щоб вона стала рівно на сітку */
+  --title-slash-width: 0.388em;
+  --title-slash-height: 0.746em;
+  --title-slash-offset: -0.017em;
+  --title-slash-side: -0.018em;
+  --slash-shape: polygon(74.5% 0, 100% 0, 26% 100%, 0 100%);
+  --slash-opacity: 0.1;
+
+  /* Блок 2 */
+  --b2-top: calc(166 * var(--u));
+  --b2-lead-text: calc(149 * var(--u));
+  --b2-col-1: calc(395 * var(--u));
+  --b2-photo-width: calc(490 * var(--u));
+  --b2-photo-height: calc(300 * var(--u));
+  --b2-row-gap: calc(53 * var(--u));
+  --b2-head-width: calc(138 * var(--u));
+  --b2-text-width: calc(208 * var(--u));
+  --b2-item-offset: calc(128 * var(--u));
+  --space-title: calc(12 * var(--u));
+  --stat-size: calc(20 * var(--u));
+  --text-lh: 1.125;
+  --tracking-body: -0.01em; /* абзаци переносяться по тих самих словах, що в макеті */
+  --tracking-lead: -0.02em;
+  --title-edge-d: -0.025em;
+  --parallax-soft: 25%;
+
+  /* Блок 6 і підвал */
+  --b6-top: calc(200 * var(--u));
+  --b6-lead-bottom: calc(14.3 * var(--u));
+  --b6-icon-top: calc(2.9 * var(--u));
+  --b6-col-1: calc(885 * var(--u));
+  --b6-phone-height: calc(99 * var(--u));
+  --b6-phone-gap: calc(49 * var(--u));
+  --b6-phone-tracking: -0.05em; /* ширина номера як у макеті */
+  --b6-base-shift: calc(1.7 * var(--u)); /* останній рядок на базовій лінії телефону */
+  --b6-edge-phone: -0.06em;
+  --b6-edge-y: -0.01em;
+  --footer-height: calc(30 * var(--u));
+  --footer-bottom: calc(57 * var(--u));
+  --footer-developer-height: calc(12.27 * var(--u));
+  --footer-developer-gap: calc(6 * var(--u));
+  --footer-developer-base: calc(0.47 * var(--u));
+  --footer-privacy-shift: -0.084em;
+  --footer-developer-shift: calc(0.76 * var(--u));
+
+  /* Політика конфіденційності */
+  --privacy-width: calc(885 * var(--u));
+  --privacy-lh: 1.4;
+
+  /* Сторінка подяки */
+  --title-edge-p: -0.047em; /* поле літери p */
+  --code-size: calc(101.8 * var(--u)); /* цифри заввишки з кнопку */
+  --code-edge: -0.013em; /* поле цифри 4 справа */
+  --thanks-button-top: calc(76 * var(--u));
+  --thanks-photo-height: max(320 * var(--u), 100svh - 493 * var(--u));
+
+  /* Блок 5 */
+  --b5-top: max(0px, 200 * var(--u) - (100vh - 840 * min(100vw / 1920, 100vh / 880)) / 2); /* 200 px від блоку 4 */
+  --b5-photo-height: max(100svh, 1080 * var(--u));
+  --b5-text-width: calc(218 * var(--u));
+  --b5-button-width: calc(203 * var(--u));
+  --b5-button-pad: calc(34 * var(--u));
+  --cursor-soon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0z' fill='none' stroke='%23da251c' stroke-width='2.4'/%3E%3C/svg%3E") 12 12, not-allowed; /* червоний знак заборони */
+  --b5-edge-g: -0.025em; /* поля літер g і c, щоб вони стали рівно на сітку */
+  --b5-edge-c: -0.025em;
+}
+
+/* Блок 3. Картка завжди вміщується на екран, тому на низьких екранах масштаб тримає висота */
+.block3, .block3-popup {
+  --u: min(100vw / 1920, 100vh / 860);
+  --b3-hold: 0.25; /* пауза після виїзду картки, у висотах екрана */
+  --b3-step: 0.6; /* виїзд картки, у висотах екрана */
+  --b3-fade: 0.5s;
+  --b3-tracking: -0.03em;
+  --b3-tracking-title: -0.05em;
+  --b3-card-width: calc(1496 * var(--u));
+  --b3-card-height: calc(742 * var(--u));
+  --b3-photo-width: calc(801 * var(--u));
+  --b3-photo-height: calc(601 * var(--u));
+  --b3-photo-left: calc(-151.74 * var(--u));
+  --b3-photo-top: calc(-11 * var(--u));
+  --b3-photo-inner-width: calc(1104.48 * var(--u));
+  --b3-photo-inner-height: calc(624 * var(--u));
+  --b3-info-width: calc(515 * var(--u));
+  --b3-plan-height: calc(165 * var(--u));
+  --b3-plan-scale: 1;
+  --b3-button-size: calc(15.93 * var(--u));
+  --b3-4: calc(4 * var(--u));
+  --b3-10: calc(10 * var(--u));
+  --b3-13: calc(13 * var(--u));
+  --b3-14: calc(14 * var(--u));
+  --b3-15: calc(15 * var(--u));
+  --b3-16: calc(16 * var(--u));
+  --b3-18: calc(18 * var(--u));
+  --b3-20: calc(20 * var(--u));
+  --b3-21: calc(21 * var(--u));
+  --b3-22: calc(22 * var(--u));
+  --b3-24: calc(24 * var(--u));
+  --b3-28: calc(28 * var(--u));
+  --b3-32: calc(32 * var(--u));
+  --b3-34: calc(34 * var(--u));
+  --b3-35: calc(35 * var(--u));
+  --b3-44: calc(44 * var(--u));
+  --b3-45: calc(45 * var(--u));
+  --b3-50: calc(50 * var(--u));
+  --b3-60: calc(60 * var(--u));
+  --b3-80: calc(80 * var(--u));
+  --b3-110: calc(110 * var(--u));
+}
+
+/* Блок 4. Блок цілком вміщується на екран, тому на низьких екранах масштаб тримає висота */
+.block4 {
+  --u: min(100vw / 1920, 100vh / 880);
+  --b4-step: 0.9; /* скрол на один дім, у висотах екрана */
+  --b4-fade: 0.6s;
+  --b4-height: calc(840 * var(--u));
+  --b4-title-gap: calc(4 * var(--u));
+  --b4-title: calc(100 * var(--u));
+  --b4-title-col: calc(395 * var(--u));
+  --b4-lead-text: calc(149 * var(--u));
+  --b4-body: calc(18 * var(--u));
+  --b4-icon: calc(25 * var(--u));
+  --b4-photo-top: calc(240 * var(--u));
+  --b4-photo-width: calc(1221 * var(--u));
+  --b4-photo-height: calc(600 * var(--u));
+  --b4-info-width: calc(309 * var(--u));
+  --b4-name: calc(60 * var(--u));
+  --b4-facts-gap: calc(20 * var(--u));
+  --b4-mask: calc(6 * var(--u));
+  --b4-text-move: calc(16 * var(--u));
+  --b4-cut: calc(50 * var(--u));
+  --b4-lead-bottom: calc(14.3 * var(--u)); /* останній рядок опису на базовій лінії заголовка */
+  --b4-icon-top: calc(2.9 * var(--u)); /* верх іконки по верху літер першого рядка */
+  --b4-top: max(0px, 200 * var(--u) - (100vh - var(--b4-height)) / 2); /* 200 px від блоку 3 до заголовка */
+}
+
+/* Попап із формою (Figma 0:461). Завжди вміщується на екран, тому на низьких екранах масштаб тримає висота */
+.popup {
+  --u: min(100vw / 1920, 100vh / 700);
+  --pp-field-bg: #f5f5f5;
+  --pp-placeholder: #b3b3b3;
+  --pp-consent: #bcbcbc;
+  --pp-line: #dcdcdc;
+  --pp-error: #e5484d;
+  --pp-in: 0.4s;
+  --pp-out: 0.3s;
+  --pp-width: calc(500 * var(--u));
+  --pp-pad-top: calc(65 * var(--u));
+  --pp-pad-right: calc(62 * var(--u));
+  --pp-pad-left: calc(56 * var(--u));
+  --pp-height: calc(515 * var(--u));
+  --pp-title: calc(36 * var(--u));
+  --pp-text: calc(18 * var(--u));
+  --pp-small: calc(12 * var(--u));
+  --pp-text-top: calc(24.6 * var(--u));
+  --pp-form-top: calc(30 * var(--u));
+  --pp-field: calc(73 * var(--u));
+  --pp-field-pad: calc(31 * var(--u));
+  --pp-gap: calc(11 * var(--u));
+  --pp-button: calc(76.46 * var(--u));
+  --pp-button-text: calc(16 * var(--u));
+  --pp-cut-x: calc(13.4 * var(--u));
+  --pp-cut-y: calc(11 * var(--u));
+  --pp-consent-top: calc(15.5 * var(--u));
+  --pp-close: calc(45 * var(--u));
+  --pp-close-icon: calc(14 * var(--u));
+  --pp-close-cut: calc(10 * var(--u));
+  --pp-rise: calc(40 * var(--u));
+  --pp-sink: calc(24 * var(--u));
+}
+
+/* Мобільна версія: шапка й Блок 1. Фрейм 320 px; одиниця росте разом з екраном,
+   але не більше, ніж дозволяє висота, щоб перший екран уміщувався в 100svh */
+@media (max-width: 768px) {
+  .header, .block1 {
+    --u: min(100vw / 320, max(1px, 100svh / 690), 1.5px);
+    --w: calc(100vw / 320); /* заголовок завжди на ширину екрана */
+    --gutter: min(20 * var(--w), 30px);
+    --header-top: calc(20 * var(--u));
+    --header-height: calc(28 * var(--u));
+    --header-gap: 0px;
+    --logo-size: calc(24 * var(--u));
+    --logo-icon: calc(25 * var(--u));
+    --logo-gap: calc(12 * var(--u));
+    --burger-width: calc(26 * var(--u));
+    --burger-height: calc(12 * var(--u));
+    --burger-line: calc(2 * var(--u));
+    --call-icon: calc(24 * var(--u));
+    --nav-top: calc(100 * var(--u));
+    --nav-gap: calc(22 * var(--u));
+    --nav-size: calc(32 * var(--u));
+
+    --display-size: calc(40 * var(--w));
+    --lead-size: calc(15 * var(--u));
+    --mark-size: calc(16 * var(--u)); /* ® в Inter Tight більший, ніж у макеті */
+    --h2-size: calc(25 * var(--u));
+    --feature-size: calc(13 * var(--u));
+    --label-size: calc(8 * var(--u));
+    --space-0: calc(4 * var(--u));
+    --space-1: calc(10 * var(--u));
+    --button-width: 0px;
+    --button-height: calc(68.64 * var(--u));
+    --button-size: calc(14 * var(--u));
+    --button-cut: calc(10 * var(--u));
+
+    --hero-top: calc(19 * var(--u));
+    --hero-lead-top: calc(15 * var(--u));
+    --hero-lead-text: calc(233 * var(--u));
+    --hero-top-bottom: calc(21 * var(--u));
+    --hero-dock: calc(321.5 * var(--u)); /* усе під фото */
+    --hero-cut: 0px;
+    --hero-media-top: calc(152.8 * var(--u) + 35.2 * var(--w));
+    --hero-media-min: calc(150 * var(--u));
+    --hero-media-height: max(var(--hero-media-min), 100svh - var(--hero-media-top) - var(--hero-dock));
+    --hero-media-position: 0.7;
+    --hero-photo-height: calc(1.35 * var(--hero-media-height));
+    --hero-caption-bottom: calc(-5.4 * var(--u));
+    --hero-button-top: calc(46 * var(--u));
+    --hero-bottom: calc(20 * var(--u));
+    --hero-feature-gap: calc(18.7 * var(--u));
+    --hero-feature-head: calc(100 * var(--u));
+    --hero-features-inset: calc(13 * var(--u));
+    --hero-features-bottom: calc(19 * var(--u));
+  }
+}
+@media (min-width: 600px) and (max-width: 768px) {
+  .block1 { --hero-dock: calc(246 * var(--u)); }
+}
+
+/* Мобільна версія: Блок 2 */
+@media (max-width: 768px) {
+  .block2 {
+    --u: min(100vw / 320, 1.5px);
+    --gutter: calc(20 * var(--u));
+    --h2-size: calc(25 * var(--u));
+    --space-title: calc(4 * var(--u));
+    --body-size: calc(13 * var(--u));
+    --feature-size: calc(13 * var(--u));
+    --text-lh: 1.11;
+    --label-size: calc(10 * var(--u));
+    --stat-size: calc(13.1 * var(--u));
+    --space-0: calc(4 * var(--u));
+    --logo-icon: calc(25 * var(--u));
+    --parallax-soft: calc(14 * var(--u));
+    --b2-top: calc(51 * var(--u));
+    --b2-col-1: calc(49 * var(--u));
+    --b2-lead-text: calc(149 * var(--u));
+    --b2-lead-top: calc(38 * var(--u));
+    --b2-lead-bottom: calc(26 * var(--u));
+    --b2-photo-height: calc(171 * var(--u));
+    --b2-item-top: calc(18 * var(--u));
+    --b2-item-bottom: calc(24 * var(--u));
+    --b2-text-top: calc(11 * var(--u));
+    --b2-stat-top: calc(13 * var(--u));
+    --b2-number-size: calc(32.74 * var(--u));
+    --b2-cta-size: calc(20 * var(--u));
+  }
+}
+@media (min-width: 600px) and (max-width: 768px) {
+  .block2 { --feature-size: calc(11.5 * var(--u)); }
+}
+
+/* Мобільна версія: Блок 3. Картка на ширину сітки завжди вміщується в екран по висоті */
+@media (max-width: 768px) {
+  .block3, .block3-popup {
+    --u: min(100vw / 320, 100svh / 624);
+    --b3-m-hero: min(100vw / 320, max(1px, 100svh / 690), 1.5px); /* одиниця першого екрана */
+    --b3-m-space: 100px; /* відступ до сусідніх блоків */
+    --b3-tracking: -0.02em;
+    --b3-tracking-title: -0.02em;
+    --b3-m-side: min(20 * 100vw / 320, 30px); /* сітка: поля екрана й поля всередині картки */
+    --b3-card-width: calc(100% - 2 * var(--b3-m-side));
+    --b3-card-height: calc(592 * var(--u));
+    --b3-photo-width: 100%;
+    --b3-photo-height: calc(136 * var(--u));
+    --b3-photo-left: -5%;
+    --b3-photo-top: calc(-3 * var(--u));
+    --b3-photo-inner-width: 110%;
+    --b3-photo-inner-height: calc(142 * var(--u));
+    --b3-plan-height: calc(80 * var(--u));
+    --b3-plan-scale: 0.485;
+    --b3-m-pad: var(--b3-m-side);
+    --b3-m-popup-pad: var(--b3-m-side);
+    --b3-m-photo-bottom: calc(18 * var(--u));
+    --b3-m-tabs-top: calc(8 * var(--u));
+    --b3-m-gap: calc(6 * var(--u));
+    --b3-m-title: calc(25 * var(--u));
+    --b3-m-text: calc(12 * var(--u));
+    --b3-m-value: calc(12 * var(--u));
+    --b3-m-small: calc(12 * var(--u));
+    --b3-m-label: calc(9 * var(--u));
+    --b3-m-spec-gap: calc(3 * var(--u));
+    --b3-m-slash-w: calc(9 * var(--u));
+    --b3-m-slash-h: calc(21 * var(--u));
+    --b3-m-tab-y: calc(10 * var(--u));
+    --b3-m-tab-x: calc(18 * var(--u));
+    --b3-m-cta: calc(68.64 * var(--b3-m-hero)); /* як кнопка першого екрана */
+    --b3-m-cta-cut: calc(10 * var(--b3-m-hero));
+    --b3-m-cta-size: calc(14 * var(--b3-m-hero));
+    --b3-m-arrow: calc(34 * var(--u));
+    --b3-m-arrow-side: calc(8 * var(--u));
+    --b3-m-arrow-cut: calc(10 * var(--u));
+    --b3-m-arrow-icon: calc(15 * var(--u));
+    --b3-m-popup: calc(100vw - 2 * var(--b3-m-side));
+    --b3-m-close: max(44px, 40 * var(--u));
+  }
+}
+
+/* Мобільна версія: попап з формою */
+@media (max-width: 768px) {
+  .popup {
+    --u: min(100vw / 320, 100svh / 480, 1.5px);
+    --pp-width: calc(280 * var(--u));
+    --pp-height: auto;
+    --pp-pad: 30px; /* видимий відступ зверху й знизу */
+    --pp-pad-top: calc(var(--pp-pad) + 1.55 * var(--u)); /* поправки на поля літер */
+    --pp-pad-right: calc(20 * var(--u));
+    --pp-pad-left: calc(20 * var(--u));
+    --pp-pad-bottom: calc(var(--pp-pad) - 2.5 * var(--u));
+    --pp-title: calc(25 * var(--u));
+    --pp-text: max(16px, 15 * var(--u)); /* менше 16 px iPhone наближає сторінку при вводі */
+    --pp-small: calc(10 * var(--u));
+    --pp-text-top: calc(16 * var(--u));
+    --pp-form-top: calc(20 * var(--u));
+    --pp-field: calc(56 * var(--u));
+    --pp-field-pad: calc(20 * var(--u));
+    --pp-gap: calc(10 * var(--u));
+    --pp-button: calc(68.64 * var(--u));
+    --pp-button-text: calc(14 * var(--u));
+    --pp-cut-x: calc(10 * var(--u));
+    --pp-cut-y: calc(10 * var(--u));
+    --pp-consent-top: calc(14 * var(--u));
+    --pp-close: max(44px, 40 * var(--u));
+    --pp-close-icon: calc(14 * var(--u));
+    --pp-close-cut: calc(10 * var(--u));
+  }
+}
+
+/* Мобільна версія: Блок 4. Завжди вміщується в екран */
+@media (max-width: 768px) {
+  .block4 {
+    --u: min(100vw / 320, 100svh / 560, 1.5px);
+    --gutter: min(20 * 100vw / 320, 30px);
+    --b4-height: calc(100dvh - 2 * var(--gutter));
+    --b4-top: calc(-1 * var(--gutter)); /* разом з полем екрана — рівно 100 px до сусідніх блоків */
+    --b4-title: calc(25 * var(--u));
+    --b4-title-col: calc(49 * var(--u));
+    --b4-body: calc(13 * var(--u));
+    --b4-name: calc(25 * var(--u));
+    --b4-facts-gap: calc(6 * var(--u));
+    --b4-mask: calc(3 * var(--u));
+    --b4-cut: calc(20 * var(--u));
+    --b4-m-gap: calc(16 * var(--u));
+  }
+}
+
+/* Мобільна версія: Блок 5. Рівно один екран, кнопка як на першому екрані */
+@media (max-width: 768px) {
+  .block5 {
+    --u: min(100vw / 320, max(1px, 100svh / 690), 1.5px);
+    --gutter: min(20 * 100vw / 320, 30px);
+    --h2-size: calc(25 * var(--u));
+    --body-size: calc(13 * var(--u));
+    --text-lh: 1.11;
+    --logo-icon: calc(12.5 * var(--u));
+    --space-4: calc(19 * var(--u));
+    --button-height: calc(68.64 * var(--u));
+    --button-size: calc(14 * var(--u));
+    --button-cut: calc(10 * var(--u));
+    --b2-col-1: calc(41 * var(--u));
+    --b5-top: 100px;
+    --b5-photo-height: 100lvh;
+    --b5-text-width: calc(152 * var(--u));
+    --b5-button-width: 0px;
+    --b5-button-pad: calc(34 * var(--u));
+    --b5-m-pad: calc(37 * var(--u));
+    --b5-m-offer-top: calc(101 * var(--u));
+    --b5-m-note-top: calc(21 * var(--u));
+    --b5-m-note: calc(11 * var(--u));
+    --b5-m-icon-top: calc(42 * var(--u));
+    --b5-m-mockup: calc(397 * var(--u));
+  }
+}
+
+/* Мобільна версія: Блок 6 і підвал */
+@media (max-width: 768px) {
+  .block6, .footer {
+    --u: min(100vw / 320, 1.5px);
+    --gutter: min(20 * 100vw / 320, 30px);
+    --text-lh: 1.11;
+  }
+  .block6 {
+    --h2-size: calc(25 * var(--u));
+    --body-size: calc(13 * var(--u));
+    --space-0: 0px;
+    --logo-icon: calc(25 * var(--u));
+    --b2-col-1: calc(49 * var(--u));
+    --b2-lead-text: calc(149 * var(--u));
+    --button-width: 0px;
+    --button-height: calc(68.64 * var(--u));
+    --button-size: calc(14 * var(--u));
+    --button-cut: calc(10 * var(--u));
+    --number-size: calc(38 * var(--u)); /* номер рівно на ширину сітки */
+    --b6-top: 100px;
+    --b6-phone-height: calc(51 * var(--u));
+    --b6-m-lead-top: calc(19 * var(--u));
+    --b6-m-phone-top: calc(38 * var(--u));
+    --b6-m-text-top: calc(11 * var(--u));
+    --b6-m-contacts-top: calc(19 * var(--u));
+    --b6-m-button-top: calc(39 * var(--u));
+  }
+  .footer {
+    --logo-size: calc(16.6 * var(--u));
+    --logo-icon: calc(17.3 * var(--u));
+    --logo-gap: calc(8.3 * var(--u));
+    --caption-size: calc(13 * var(--u));
+    --feature-size: calc(13 * var(--u));
+    --footer-m-top: 100px;
+    --footer-m-gap: calc(18 * var(--u));
+    --footer-bottom: var(--gutter);
+    --footer-developer-height: calc(10.6 * var(--u));
+    --footer-developer-gap: calc(5 * var(--u));
+    --footer-developer-base: calc(0.4 * var(--u));
+  }
+}
+
+/* Мобільна версія: політика конфіденційності */
+@media (max-width: 768px) {
+  main.privacy {
+    --u: min(100vw / 320, 1.5px);
+    --gutter: min(20 * 100vw / 320, 30px);
+    --h2-size: calc(25 * var(--u));
+    --body-size: calc(13 * var(--u));
+    --logo-size: calc(16 * var(--u));
+    --space-2: calc(10 * var(--u));
+    --space-3: calc(14 * var(--u));
+    --space-5: calc(24 * var(--u));
+    --space-6: calc(40 * var(--u));
+    --privacy-width: 100%;
+  }
+}
+
+/* Мобільна версія: подяка і 404. Перший екран як у Блоку 1 */
+@media (max-width: 768px) {
+  .status {
+    --u: min(100vw / 320, max(1px, 100svh / 690), 1.5px);
+    --gutter: min(20 * 100vw / 320, 30px);
+    --display-size: calc(40 * var(--u));
+    --lead-size: calc(15 * var(--u));
+    --mark-size: calc(25 * var(--u));
+    --code-size: calc(48 * var(--u));
+    --button-width: 0px;
+    --button-height: calc(68.64 * var(--u));
+    --button-size: calc(14 * var(--u));
+    --button-cut: calc(10 * var(--u));
+    --parallax-soft: calc(14 * var(--u));
+    --st-height: calc(100svh - 48 * var(--u)); /* екран без шапки */
+    --st-top: calc(19 * var(--u));
+    --st-lead-top: calc(15 * var(--u));
+    --st-gap: calc(20 * var(--u));
+    --st-code-gap: calc(16 * var(--u));
+  }
+}

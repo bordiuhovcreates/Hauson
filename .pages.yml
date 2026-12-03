@@ -1,0 +1,509 @@
+# Налаштування адмінки Pages CMS (app.pagescms.org)
+# Тут описано, що клієнт може редагувати. Додаєте новий блок на сайт —
+# попросіть Claude додати його поля і сюди.
+
+media:
+  input: public/images
+  output: /images
+content:
+- name: settings
+  label: Налаштування сайту
+  type: file
+  path: src/content/settings.json
+  format: json
+  fields:
+  - name: seo
+    label: SEO
+    type: object
+    fields:
+    - name: title
+      label: Заголовок сторінки
+      type: string
+    - name: description
+      label: Опис для пошуку
+      type: text
+    - name: ogImage
+      label: Картинка для соцмереж (1200×630)
+      type: image
+  - name: header
+    label: Шапка
+    type: object
+    fields:
+    - name: logo
+      label: Текст логотипа
+      type: string
+    - name: logoIcon
+      label: Іконка логотипа
+      type: image
+    - name: nav
+      label: Пункти меню
+      type: object
+      list: true
+      fields:
+      - name: label
+        label: Назва
+        type: string
+      - name: href
+        label: 'Посилання на блок, наприклад #block-3'
+        type: string
+  - name: contacts
+    label: Контакти
+    type: object
+    fields:
+    - name: phone
+      label: Телефон
+      type: string
+    - name: email
+      label: Email
+      type: string
+    - name: address
+      label: Адреса
+      type: string
+  - name: footer
+    label: Підвал
+    type: object
+    fields:
+    - name: privacy
+      label: Текст політики конфіденційності
+      type: string
+    - name: privacyHref
+      label: Посилання на політику (якщо порожньо, «скоро»)
+      type: string
+    - name: developerText
+      label: Текст перед логотипом розробника
+      type: string
+    - name: developer
+      label: Логотип розробника
+      type: image
+    - name: developerAlt
+      label: Опис логотипа розробника
+      type: string
+    - name: developerHref
+      label: Посилання на розробника
+      type: string
+- name: home
+  label: Головна сторінка
+  type: file
+  path: src/content/home.json
+  format: json
+  fields:
+  - name: hero
+    label: Перший екран
+    type: object
+    fields:
+    - name: title
+      label: Заголовок
+      type: string
+    - name: titleMark
+      label: Зелений знак після заголовка
+      type: string
+    - name: subtitle
+      label: Підзаголовок (кожен рядок з нового рядка)
+      type: text
+    - name: mark
+      label: Зелений знак справа
+      type: string
+    - name: image
+      label: Зображення
+      type: image
+    - name: imageAlt
+      label: Опис зображення для пошуку
+      type: string
+    - name: caption
+      label: Напис на зображенні
+      type: string
+    - name: features
+      label: Переваги під зображенням
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Назва (кожен рядок з нового рядка)
+        type: text
+      - name: text
+        label: Опис (кожен рядок з нового рядка)
+        type: text
+    - name: button
+      label: Текст кнопки
+      type: string
+    - name: buttonHref
+      label: 'Куди веде кнопка, наприклад #block-3'
+      type: string
+  - name: purpose
+    label: Блок 2, переваги
+    type: object
+    fields:
+    - name: title
+      label: Заголовок, рядок 1
+      type: string
+    - name: titleMark
+      label: Зелений знак після заголовка
+      type: string
+    - name: titleSecond
+      label: Заголовок, рядок 2
+      type: string
+    - name: lead
+      label: Текст справа від заголовка
+      type: text
+    - name: items
+      label: Переваги (5 штук)
+      type: object
+      list:
+        max: 5
+      fields:
+      - name: title
+        label: Назва (кожен рядок з нового рядка)
+        type: text
+      - name: text
+        label: Опис
+        type: text
+    - name: photos
+      label: Фото (4 штуки)
+      type: object
+      list:
+        max: 4
+      fields:
+      - name: image
+        label: Фото
+        type: image
+      - name: alt
+        label: Опис фото для пошуку
+        type: string
+    - name: pattern
+      label: Сірий знак
+      type: image
+    - name: stat
+      label: Число
+      type: object
+      fields:
+      - name: number
+        label: Число
+        type: string
+      - name: label
+        label: Підпис (кожен рядок з нового рядка)
+        type: text
+    - name: cta
+      label: Напис справа внизу (кожен рядок з нового рядка)
+      type: text
+  - name: houses
+    label: Блок 3, будинки
+    type: object
+    fields:
+    - name: labels
+      label: Підписи
+      type: object
+      fields:
+      - name: exterior
+        label: Кнопка фото зовні
+        type: string
+      - name: interior
+        label: Кнопка фото всередині
+        type: string
+      - name: plan
+        label: Посилання на планування
+        type: string
+      - name: area
+        label: Підпис площі
+        type: string
+      - name: dimensions
+        label: Підпис розмірів
+        type: string
+      - name: delivery
+        label: Підпис доставки
+        type: string
+      - name: installation
+        label: Підпис монтажу
+        type: string
+      - name: button
+        label: Текст кнопки
+        type: string
+    - name: items
+      label: Будинки
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: Назва
+        type: string
+      - name: text
+        label: Опис
+        type: text
+      - name: area
+        label: Площа
+        type: string
+      - name: dimensions
+        label: Розміри
+        type: string
+      - name: delivery
+        label: Доставка
+        type: string
+      - name: installation
+        label: Монтаж
+        type: string
+      - name: plan
+        label: Планування
+        type: image
+      - name: planWidth
+        label: Ширина планування в картці (px)
+        type: number
+      - name: exterior
+        label: Фото зовні (перше також на фоні)
+        type: image
+        list: true
+      - name: interior
+        label: Фото всередині
+        type: image
+        list: true
+  - name: places
+    label: Блок 4, локації
+    type: object
+    fields:
+    - name: title
+      label: Заголовок, рядок 1
+      type: string
+    - name: titleMark
+      label: Зелений знак після заголовка
+      type: string
+    - name: titleSecond
+      label: Заголовок, рядок 2
+      type: string
+    - name: lead
+      label: Текст справа від заголовка
+      type: text
+    - name: labels
+      label: Сірі підписи
+      type: object
+      fields:
+      - name: location
+        label: Місце
+        type: string
+      - name: setting
+        label: Оточення
+        type: string
+      - name: purpose
+        label: Призначення
+        type: string
+      - name: lifestyle
+        label: Стиль життя
+        type: string
+    - name: items
+      label: Локації
+      type: object
+      list: true
+      fields:
+      - name: name
+        label: Назва (2 рядки, кожен з нового рядка)
+        type: text
+      - name: location
+        label: Місце
+        type: string
+      - name: setting
+        label: Оточення
+        type: string
+      - name: purpose
+        label: Призначення
+        type: string
+      - name: lifestyle
+        label: Стиль життя
+        type: string
+      - name: text
+        label: Опис (6 рядків)
+        type: text
+      - name: image
+        label: Фото
+        type: image
+  - name: catalog
+    label: Блок 5, каталог
+    type: object
+    fields:
+    - name: title
+      label: Заголовок, рядок 1
+      type: string
+    - name: titleMark
+      label: Зелений знак після заголовка
+      type: string
+    - name: titleSecond
+      label: Заголовок, рядок 2
+      type: string
+    - name: titleMobile
+      label: Заголовок на телефоні, рядок 1
+      type: string
+    - name: titleSecondMobile
+      label: Заголовок на телефоні, рядок 2
+      type: string
+    - name: text
+      label: Опис
+      type: text
+    - name: button
+      label: Текст кнопки
+      type: string
+    - name: file
+      label: Файл каталогу (шлях або посилання; якщо порожньо, каталог «скоро»)
+      type: string
+    - name: note
+      label: Підпис унизу
+      type: string
+    - name: image
+      label: Фото
+      type: image
+    - name: imageMobile
+      label: Фон для телефону (вертикальний)
+      type: image
+    - name: mockupMobile
+      label: Каталоги для телефону (на прозорому фоні)
+      type: image
+    - name: imageAlt
+      label: Опис фото для пошуку
+      type: string
+  - name: final
+    label: Блок 6, контакти
+    type: object
+    fields:
+    - name: title
+      label: Заголовок, рядок 1
+      type: string
+    - name: titleMark
+      label: Зелений знак після заголовка
+      type: string
+    - name: titleSecond
+      label: Заголовок, рядок 2
+      type: string
+    - name: lead
+      label: Текст справа від заголовка
+      type: text
+    - name: text
+      label: Текст біля телефону
+      type: text
+    - name: button
+      label: Текст кнопки
+      type: string
+  - name: faqTitle
+    label: Заголовок блоку питань
+    type: string
+  - name: faq
+    label: Питання та відповіді
+    type: object
+    list: true
+    fields:
+    - name: question
+      label: Питання
+      type: string
+    - name: answer
+      label: Відповідь
+      type: text
+  - name: contacts
+    label: Попап із формою заявки
+    type: object
+    fields:
+    - name: title
+      label: Заголовок (кожен рядок з нового рядка)
+      type: text
+    - name: text
+      label: Текст
+      type: string
+    - name: namePlaceholder
+      label: Підказка в полі імені
+      type: string
+    - name: phonePlaceholder
+      label: Підказка в полі телефону
+      type: string
+    - name: button
+      label: Текст кнопки
+      type: string
+    - name: consent
+      label: Згода на обробку даних
+      type: string
+    - name: errorFields
+      label: Помилка, якщо поля не заповнені
+      type: string
+    - name: errorSend
+      label: Помилка, якщо заявка не надіслалась
+      type: string
+  - name: thanks
+    label: Сторінка подяки
+    type: object
+    fields:
+    - name: title
+      label: Заголовок
+      type: string
+    - name: titleMark
+      label: Зелений знак після заголовка
+      type: string
+    - name: text
+      label: Текст
+      type: string
+    - name: mark
+      label: Знак ®
+      type: string
+    - name: image
+      label: Фото
+      type: image
+    - name: imageAlt
+      label: Опис фото для пошуку
+      type: string
+    - name: button
+      label: Текст кнопки
+      type: string
+  - name: notFound
+    label: Сторінка 404
+    type: object
+    fields:
+    - name: title
+      label: Заголовок
+      type: string
+    - name: titleMark
+      label: Зелений знак після заголовка
+      type: string
+    - name: mark
+      label: Знак ®
+      type: string
+    - name: code
+      label: Код помилки справа
+      type: string
+    - name: text
+      label: Текст (кожен рядок з нового рядка)
+      type: text
+    - name: image
+      label: Фото
+      type: image
+    - name: imageAlt
+      label: Опис фото для пошуку
+      type: string
+    - name: button
+      label: Текст кнопки
+      type: string
+- name: privacy
+  label: Політика конфіденційності
+  type: file
+  path: src/content/privacy.json
+  format: json
+  fields:
+  - name: title
+    label: Заголовок
+    type: string
+  - name: titleMark
+    label: Зелений знак після заголовка
+    type: string
+  - name: updated
+    label: Дата оновлення
+    type: string
+  - name: intro
+    label: Вступ
+    type: text
+  - name: sections
+    label: Розділи
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: Заголовок
+      type: string
+    - name: text
+      label: Текст (кожен рядок з нового рядка)
+      type: text
+  - name: contactsTitle
+    label: Заголовок контактів
+    type: string
+  - name: contactsText
+    label: Текст перед контактами
+    type: text

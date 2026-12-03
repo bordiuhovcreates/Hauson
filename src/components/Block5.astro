@@ -1,0 +1,75 @@
+---
+import BtnText from './BtnText.astro';
+// Блок 5 — каталог (Figma 0:191)
+import home from '../content/home.json';
+import settings from '../content/settings.json';
+import { url } from '../lib/url';
+const { catalog } = home;
+---
+<section class="block5" id="block-5">
+  <div class="photo">
+    {catalog.image && <img class="photo-desktop" data-parallax="deep" src={url(catalog.image)} alt={catalog.imageAlt} width="3840" height="2160" loading="lazy" />}
+    {catalog.imageMobile && <img class="photo-mobile" data-parallax="deep" src={url(catalog.imageMobile)} alt="" width="820" height="1718" loading="lazy" />}
+  </div>
+  {catalog.mockupMobile && <img class="mockup" src={url(catalog.mockupMobile)} alt={catalog.imageAlt} width="1280" height="1421" loading="lazy" />}
+  <div class="content">
+    <h2 class="title" data-anim="fade-up">
+      <span class="line">
+        <span class="for-desktop">{catalog.title}</span><span class="for-mobile">{catalog.titleMobile}</span> <span class="title-slash">{catalog.titleMark}</span>
+      </span>
+      <span class="line line--second">
+        <span class="for-desktop">{catalog.titleSecond}</span><span class="for-mobile">{catalog.titleSecondMobile}</span>
+      </span>
+    </h2>
+    <div class="offer" data-anim="fade-up">
+      <p>{catalog.text}</p>
+      {catalog.file
+        ? <a class="btn" href={url(catalog.file)} download><BtnText text={catalog.button} /></a>
+        : <button type="button" class="btn soon" aria-disabled="true"><BtnText text={catalog.button} /></button>}
+    </div>
+    <p class="note">{catalog.note}</p>
+    <img class="icon" src={url(settings.header.logoIcon)} alt="" width="25" height="25" loading="lazy" />
+  </div>
+</section>
+
+<style>
+  /* Секція — вікно: фото закріплене на екрані, clip-path його обрізає.
+     Предки фото не повинні мати transform, інакше position: fixed не спрацює */
+  .block5 {
+    position: relative; margin-top: var(--b5-top); height: 100svh;
+    background: var(--color-black); color: var(--color-white); clip-path: inset(0); scroll-margin-top: 0;
+    letter-spacing: var(--tracking-body); font-size: var(--body-size); line-height: var(--body-lh);
+  }
+  .photo { position: fixed; top: 0; left: 0; width: 100%; height: var(--b5-photo-height); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+  .photo-mobile, .mockup, .for-mobile { display: none; }
+  @media (prefers-reduced-motion: reduce) { .photo { position: absolute; height: 100%; } }
+
+  .content {
+    position: relative; height: 100%; padding: var(--space-7) var(--gutter);
+    display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  }
+  .title { font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--tracking-heading); white-space: nowrap; }
+  .line { position: relative; top: var(--text-shift); display: block; margin-left: var(--b5-edge-g); }
+  .line--second { margin-left: calc(var(--b2-col-1) + var(--b5-edge-c)); }
+  .offer { display: grid; gap: var(--space-4); justify-items: start; }
+  .offer p { position: relative; top: var(--text-shift); width: var(--b5-text-width); text-align: justify; text-wrap: wrap; }
+  .offer .btn { min-width: var(--b5-button-width); padding-inline: var(--b5-button-pad); }
+  /* Каталог ще не готовий: курсор-заборона замість руки */
+  .offer .soon { cursor: var(--cursor-soon); }
+  .note { position: relative; top: var(--text-shift); }
+  .icon { position: absolute; right: var(--gutter); top: var(--space-7); width: var(--logo-icon); height: var(--logo-icon); filter: brightness(0) invert(1); }
+
+  /* Мобільна версія (Figma 35:60): рівно 100svh, фон закріплений, каталоги їдуть разом із блоком */
+  @media (max-width: 768px) {
+    .photo-desktop, .for-desktop { display: none; }
+    .photo-mobile { display: block; }
+    .mockup { display: block; position: absolute; left: 0; top: var(--b5-m-mockup); width: 100%; height: auto; }
+    .for-mobile { display: inline; }
+    .content { padding-block: var(--b5-m-pad) 0; justify-content: flex-start; }
+    .offer { width: 100%; margin-top: var(--b5-m-offer-top); }
+    .offer .btn { width: 100%; }
+    .note { margin-top: var(--b5-m-note-top); font-size: var(--b5-m-note); }
+    .icon { top: var(--b5-m-icon-top); }
+  }
+</style>

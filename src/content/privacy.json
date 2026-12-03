@@ -1,0 +1,54 @@
+{
+  "title": "privacy policy",
+  "titleMark": "/",
+  "updated": "last updated: December 3, 2026",
+  "intro": "This Privacy Policy explains what personal data Hauson (“we”, “us”) collects through this website, why we collect it and how we protect it. By using the website or sending a request, you agree to the terms described below.",
+  "sections": [
+    {
+      "title": "1. what data we collect",
+      "text": "When you send a request through the form, we collect:\n• your name;\n• your phone number;\n• the name of the house or section of the website your request relates to.\n\nIf you call or email us, we also receive the contact details and information you choose to share.\n\nOur hosting provider may automatically record technical data, such as your IP address, browser type and the time of your visit, to keep the website running and secure."
+    },
+    {
+      "title": "2. how we use your data",
+      "text": "We use your data only to:\n• contact you and answer your request;\n• advise you on our houses, prices, delivery and installation;\n• prepare an offer or a contract at your request;\n• improve our service and protect the website from spam and misuse.\n\nWe do not sell your personal data."
+    },
+    {
+      "title": "3. legal basis",
+      "text": "We process your data on the basis of your consent, which you give by sending the form. We may also process it to take steps at your request before entering into a contract, or where the law requires it. You may withdraw your consent at any time by contacting us."
+    },
+    {
+      "title": "4. sharing with third parties",
+      "text": "We may share your data only with:\n• our employees and partners who need it to process your request;\n• service providers that help us receive and store requests, including Google (spreadsheets and request processing) and Telegram (notifications);\n• public authorities, where the law requires it.\n\nThese services may process data outside your country in line with their own privacy policies."
+    },
+    {
+      "title": "5. cookies and external services",
+      "text": "The website itself does not require cookies to work. Fonts are loaded from Google Fonts, so Google may receive your IP address when a page loads. If we add analytics or advertising tools, we will update this policy and, where required, ask for your consent."
+    },
+    {
+      "title": "6. how long we keep your data",
+      "text": "We keep your data for as long as it is needed to process your request and continue working with you, or for the period required by law. After that, the data is deleted or anonymised."
+    },
+    {
+      "title": "7. data protection",
+      "text": "We take reasonable technical and organisational measures to protect your data from loss, unauthorised access, alteration or disclosure. Access is given only to people who need it for their work. No method of transmission over the internet is completely secure."
+    },
+    {
+      "title": "8. your rights",
+      "text": "You have the right to:\n• know what data we hold about you and receive a copy of it;\n• ask us to correct inaccurate data;\n• ask us to delete your data or restrict its processing;\n• object to the processing or withdraw your consent;\n• file a complaint with the data protection authority.\n\nTo use any of these rights, contact us using the details below."
+    },
+    {
+      "title": "9. children",
+      "text": "The website is not intended for children. We do not knowingly collect data from persons under 18. If you believe a child has sent us their data, please contact us and we will delete it."
+    },
+    {
+      "title": "10. links to other websites",
+      "text": "The website may contain links to other websites. We are not responsible for their content or the way they process personal data."
+    },
+    {
+      "title": "11. changes to this policy",
+      "text": "We may update this policy from time to time. The current version is always available on this page, with the date of the last update shown at the top."
+    }
+  ],
+  "contactsTitle": "12. contact us",
+  "contactsText": "If you have any questions about this policy or your personal data, please contact us:"
+}

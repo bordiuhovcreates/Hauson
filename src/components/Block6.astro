@@ -1,0 +1,68 @@
+---
+import BtnText from './BtnText.astro';
+// Блок 6 — контакти (Figma 0:230)
+import home from '../content/home.json';
+import settings from '../content/settings.json';
+import { url } from '../lib/url';
+const { final } = home;
+const { phone, email, address } = settings.contacts;
+---
+<section class="block6" id="block-6">
+  <div class="top">
+    <h2 class="title" data-anim="fade-up">
+      <span class="line">{final.title} <span class="title-slash">{final.titleMark}</span></span>
+      <span class="line line--second">{final.titleSecond}</span>
+    </h2>
+    <div class="lead" data-anim="fade-up">
+      <p>{final.lead}</p>
+      <img src={url(settings.header.logoIcon)} alt="" width="25" height="25" loading="lazy" />
+    </div>
+  </div>
+
+  <div class="row" data-anim="fade-up">
+    <div class="call">
+      <a class="phone u-link" href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>
+      <button type="button" class="btn" data-popup-open="Контакти"><BtnText text={final.button} /></button>
+    </div>
+    <p class="text">{final.text}</p>
+    <p class="contacts"><a class="u-link" href={`mailto:${email}`}>{email}</a><span>{address}</span></p>
+  </div>
+</section>
+
+<style>
+  .block6 { padding: var(--b6-top) var(--gutter) 0; font-size: var(--body-size); line-height: var(--body-lh); letter-spacing: var(--tracking-body); }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-5); }
+  .title { display: grid; gap: var(--space-0); font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--tracking-heading); white-space: nowrap; }
+  .line { position: relative; top: var(--text-shift); display: block; margin-left: var(--title-edge); }
+  .line--second { margin-left: calc(var(--b2-col-1) + var(--b6-edge-y)); }
+  /* Останній рядок опису на базовій лінії заголовка, верх іконки по верху літер першого рядка */
+  .lead { display: flex; justify-content: space-between; align-items: flex-start; flex: none; width: var(--line-width); margin-bottom: var(--b6-lead-bottom); }
+  .lead p { width: var(--b2-lead-text); text-align: justify; text-wrap: wrap; letter-spacing: var(--tracking-lead); }
+  .lead img { margin-top: var(--b6-icon-top); width: var(--logo-icon); height: var(--logo-icon); }
+
+  .row { display: grid; grid-template-columns: var(--b6-col-1) 1fr var(--line-width); align-items: start; }
+  .call { display: grid; gap: var(--b6-phone-gap); justify-items: start; }
+  .phone {
+    position: relative; top: var(--text-shift); text-indent: var(--b6-edge-phone); height: var(--b6-phone-height);
+    font-size: var(--number-size); line-height: var(--b6-phone-height); font-weight: var(--weight-regular);
+    letter-spacing: var(--b6-phone-tracking); white-space: nowrap;
+    --line: calc(var(--link-line) * 2); box-sizing: content-box; padding-bottom: 0.04em; margin-bottom: -0.04em;
+  }
+  .text, .contacts { position: relative; top: calc(var(--text-shift) + var(--b6-base-shift)); letter-spacing: var(--tracking-lead); }
+  .text { width: var(--b2-lead-text); text-align: justify; text-wrap: wrap; }
+  /* Другий рядок на базовій лінії телефону */
+  .contacts { display: grid; gap: var(--space-0); justify-items: start; margin-top: calc(2lh - var(--space-0)); white-space: nowrap; }
+
+  /* Мобільна версія (Figma 0:619): усе в колонку, кнопка після контактів */
+  @media (max-width: 768px) {
+    .top { display: block; margin-bottom: var(--b6-m-phone-top); }
+    .lead { width: auto; margin: var(--b6-m-lead-top) 0 0 var(--b2-col-1); }
+    .lead img { margin-top: 0; }
+    .row { display: flex; flex-direction: column; align-items: flex-start; }
+    .call { display: contents; }
+    .text, .contacts { margin-left: var(--b2-col-1); top: var(--text-shift); }
+    .text { margin-top: var(--b6-m-text-top); }
+    .contacts { margin-top: var(--b6-m-contacts-top); gap: 0; }
+    .btn { order: 1; width: 100%; margin-top: var(--b6-m-button-top); }
+  }
+</style>

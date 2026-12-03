@@ -1,0 +1,308 @@
+---
+import BtnText from './BtnText.astro';
+// Блок 3 — будинки: масштабування при скролі, картки наїжджають одна на одну (Figma 1:21147)
+import home from '../content/home.json';
+import { url } from '../lib/url';
+const { houses } = home;
+const photos = (h: (typeof houses.items)[number]) => [
+  ...h.exterior.map((src, i) => ({ src, set: 'ext', on: i === 0 })),
+  ...h.interior.map((src) => ({ src, set: 'int', on: false })),
+];
+const specs = (h: (typeof houses.items)[number]) => [
+  [h.area, houses.labels.area], [h.dimensions, houses.labels.dimensions],
+  [h.delivery, houses.labels.delivery], [h.installation, houses.labels.installation],
+];
+---
+<section class="block3" id="block-3" style={`--b3-count: ${houses.items.length}`}>
+  <div class="stage"><div class="body">
+    <div class="bgs">
+      {houses.items.map((h, n) => (
+        <div class:list={['bgp', { on: n === 0 }]}>
+          {photos(h).map((f) => <img class:list={['g', { on: f.on }]} data-set={f.set} src={url(f.src)} alt="" width="2752" height="1536" loading="lazy" decoding="async" />)}
+        </div>
+      ))}
+    </div>
+    <div class="cards">
+      {houses.items.map((h) => (
+        <article class="card cut">
+          <div class="window">
+            <div class="winp">
+              {photos(h).map((f) => <img class:list={['g', { on: f.on }]} data-set={f.set} src={url(f.src)} alt={f.on ? h.name : ''} width="2752" height="1536" loading="lazy" decoding="async" />)}
+            </div>
+            <div class="arrows">
+              <button type="button" class="prev btn-fill" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12H3M10 5l-7 7 7 7" /></svg></button>
+              <button type="button" class="next btn-fill" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h19M14 5l7 7-7 7" /></svg></button>
+            </div>
+          </div>
+          <div class="info">
+            <div>
+              <h2>{h.name}</h2>
+              <div class="tabs">
+                <button type="button" class="cut btn-fill" data-v="ext" aria-pressed="true"><BtnText text={houses.labels.exterior} /></button>
+                <button type="button" class="btn-fill" data-v="int" aria-pressed="false"><BtnText text={houses.labels.interior} /></button>
+              </div>
+            </div>
+            <a class="plan" style={`--pw: ${h.planWidth}`} href={url(h.plan)} data-name={h.name}>
+              <img src={url(h.plan)} alt={`${h.name} floor plan`} width="1800" height="1463" loading="lazy" />{houses.labels.plan}
+            </a>
+            <p>{h.text}</p>
+            <div class="specs">
+              {specs(h).map(([value, label], i) => (
+                <>
+                  {i > 0 && <img src={url('images/houses/slash.svg')} alt="" width="15" height="35" loading="lazy" />}
+                  <div><span>{value}</span><small>{label}</small></div>
+                </>
+              ))}
+            </div>
+            <button type="button" class="cta cut btn-fill" data-popup-open={h.name}><BtnText text={houses.labels.button} /></button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div></div>
+</section>
+
+<div class="block3-popup" data-lenis-prevent role="dialog" aria-modal="true" aria-hidden="true" aria-label="Floor plan">
+  <div class="lb-bg"></div>
+  <div class="lb-move">
+    <button type="button" class="lb-close cut btn-fill" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l18 18M21 3L3 21" /></svg></button>
+    <div class="lb-box cut">
+    <div class="lb-head">
+      <h2></h2>
+    </div>
+    <img class="lb-img" alt="Floor plan" width="1800" height="1463" />
+  </div></div>
+</div>
+
+<style>
+  .cut { clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+
+  .block3 { position: relative; height: calc(100vh * (1 + var(--b3-hold) + (var(--b3-count) - 1) * (var(--b3-step) + var(--b3-hold)))); scroll-margin-top: 0; }
+  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  /* Усе, що масштабується одним об'єктом: фони + картки */
+  .body { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+  .bgs { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--color-photo-bg); }
+  .cards { position: absolute; inset: 0; z-index: 1; }
+  /* Новий кадр проявляється поверх старого, старий ховається, коли новий уже непрозорий */
+  .bgp { position: absolute; inset: 0; z-index: 1; opacity: 0; will-change: opacity; transition: opacity 0s var(--b3-fade); }
+  .bgp.on { z-index: 2; opacity: 1; transition: opacity var(--b3-fade) ease-in-out; }
+  .g { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0s var(--b3-fade); }
+  .g.on { z-index: 2; opacity: 1; transition: opacity var(--b3-fade) ease-in-out; }
+
+  .card {
+    position: absolute; left: 50%; top: 50%; width: var(--b3-card-width); height: var(--b3-card-height);
+    margin: calc(var(--b3-card-height) / -2) 0 0 calc(var(--b3-card-width) / -2);
+    padding: var(--b3-60); display: flex; align-items: center; gap: var(--b3-60);
+    background: var(--color-white); will-change: transform;
+    --c: var(--b3-50);
+  }
+  .card:not(:first-child) { visibility: hidden; }
+  .window { position: relative; flex: none; width: var(--b3-photo-width); height: var(--b3-photo-height); overflow: hidden; }
+  .winp { position: absolute; left: var(--b3-photo-left); top: var(--b3-photo-top); width: var(--b3-photo-inner-width); height: var(--b3-photo-inner-height); }
+
+  /* Стрілки по центру висоти фото */
+  .arrows { position: absolute; z-index: 3; left: var(--b3-20); right: var(--b3-20); top: 50%; transform: translateY(-50%); display: flex; justify-content: space-between; pointer-events: none; }
+  .arrows button {
+    --c: var(--b3-16); pointer-events: auto; width: var(--b3-60); height: var(--b3-60); display: grid; place-items: center;
+    --fill: var(--color-accent); background-color: var(--color-white); color: var(--color-text);
+  }
+  .arrows button:hover, .arrows button:focus-visible { color: var(--color-white); outline: 0; }
+  .prev { clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+  .next, .tabs [data-v='int'] { clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c))); }
+  .arrows svg { width: var(--b3-24); height: var(--b3-24); }
+
+  /* Шторка фото, як у Блоці 2: картка приїхала — фото розкривається, потім з'являються стрілки */
+  .block3:global(.curtain) .winp { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transform: scale(1.15); }
+  .block3:global(.curtain) .arrows { opacity: 0; visibility: hidden; }
+  .block3:global(.curtain) :global(.shown) .winp {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: none;
+    transition: clip-path 1.3s cubic-bezier(.215, .61, .355, 1), transform 1.6s cubic-bezier(.215, .61, .355, 1);
+  }
+  .block3:global(.curtain) :global(.shown) .arrows { opacity: 1; visibility: visible; transition: opacity .3s ease-out .7s, visibility 0s .7s; }
+
+  .info { flex: none; width: var(--b3-info-width); display: flex; flex-direction: column; align-items: flex-start; gap: var(--b3-32); }
+  h2 { font-size: var(--b3-60); line-height: 1; letter-spacing: var(--b3-tracking-title); white-space: nowrap; }
+  .info h2 { position: relative; top: var(--text-shift); } /* видимий відступ до плашок як у макеті */
+  .tabs { display: flex; gap: var(--b3-10); margin-top: var(--b3-10); }
+  .tabs button {
+    --c: var(--b3-10); padding: var(--b3-10) var(--b3-20); font-size: var(--b3-14); line-height: var(--b3-16);
+    letter-spacing: var(--b3-tracking); font-weight: var(--weight-bold); text-transform: uppercase;
+    color: var(--color-white); --fill: var(--color-gray-hover); background-color: var(--color-gray-dark);
+  }
+  .tabs button[aria-pressed='true'] { background: var(--color-accent); cursor: default; }
+  .plan {
+    width: calc(var(--u) * var(--pw) * var(--b3-plan-scale)); display: flex; flex-direction: column; align-items: center; gap: var(--b3-20);
+    font-size: var(--b3-13); line-height: var(--b3-14); letter-spacing: var(--b3-tracking); font-weight: var(--weight-bold);
+    text-transform: uppercase; text-decoration: underline; text-underline-position: from-font;
+  }
+  .plan img { width: 100%; height: var(--b3-plan-height); object-fit: cover; object-position: top; }
+  p { width: 100%; min-height: var(--b3-60); font-size: var(--b3-20); line-height: var(--b3-20); letter-spacing: var(--b3-tracking); text-align: justify; text-transform: lowercase; text-wrap: wrap; }
+  .specs { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .specs div { display: flex; flex-direction: column; gap: var(--b3-4); font-weight: var(--weight-medium); font-size: var(--b3-20); line-height: var(--b3-20); letter-spacing: var(--b3-tracking); white-space: nowrap; }
+  .specs span { display: block; height: var(--b3-20); }
+  .specs small { display: block; height: var(--b3-14); font-weight: var(--weight-regular); font-size: var(--b3-14); line-height: var(--b3-14); color: var(--color-mute); }
+  .specs img { width: var(--b3-15); height: var(--b3-35); }
+  .cta {
+    --c: var(--b3-21); padding: var(--b3-28) var(--b3-34); background-color: var(--color-accent); color: var(--color-white);
+    font-size: var(--b3-button-size); line-height: var(--b3-18); letter-spacing: var(--b3-tracking);
+    font-weight: var(--weight-bold); text-transform: uppercase;
+  }
+
+  /* Попап плану: відкриття й закриття — одна крива й тривалість */
+  .block3-popup {
+    --lt: .45s; --le: cubic-bezier(.4, 0, .2, 1); position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+    visibility: hidden; pointer-events: none; transition: visibility 0s .7s;
+  }
+  .block3-popup.open { visibility: visible; transition-delay: 0s; }
+  .block3-popup.open, .block3-popup.closing { pointer-events: auto; }
+  .lb-bg { position: absolute; inset: 0; background: var(--color-overlay); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; will-change: opacity; transition: opacity var(--lt) var(--le); }
+  .open .lb-bg { opacity: 1; }
+  .lb-move { position: relative; opacity: 0; transform: translate3d(0, 24px, 0); will-change: transform, opacity; transition: opacity var(--lt) var(--le), transform var(--lt) var(--le); }
+  .open .lb-move { opacity: 1; transform: translate3d(0, 0, 0); }
+  .lb-box { --c: var(--b3-50); position: relative; width: min(90vw, var(--b3-card-width)); height: 82vh; padding: var(--b3-110) var(--b3-50); background: var(--color-white); }
+  .lb-head { position: absolute; top: var(--b3-50); left: var(--b3-50); right: var(--b3-50); z-index: 1; display: flex; align-items: center; justify-content: space-between; padding-left: var(--b3-10); }
+  .lb-head h2 { font-size: var(--b3-44); }
+  /* Хрестик зовні, біля правого верхнього кута, як у попапі форми */
+  .lb-close { --c: var(--b3-10); position: absolute; left: 100%; bottom: 100%; width: var(--b3-45); height: var(--b3-45); display: grid; place-items: center; background-color: var(--color-accent); color: var(--color-white); }
+  .lb-close:focus-visible { outline: 0; }
+  .lb-close svg { width: var(--b3-14); height: var(--b3-14); }
+  .lb-img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* Мобільна версія: той самий дизайн, що на ПК, картка складена в колонку.
+     Екран — 100dvh: з панеллю браузера це 100svh, без неї блок займає все видиме місце */
+  @media (max-width: 768px) {
+    .block3 { margin-block: var(--b3-m-space); }
+    .stage { height: 100dvh; }
+    .card { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 0; padding: var(--b3-m-pad) var(--b3-m-side); --c: var(--b3-16); }
+    .info { flex: 1; width: auto; gap: 0; justify-content: space-between; padding-top: var(--b3-m-photo-bottom); }
+    .arrows { left: var(--b3-m-arrow-side); right: var(--b3-m-arrow-side); }
+    .arrows button { --c: var(--b3-m-arrow-cut); width: var(--b3-m-arrow); height: var(--b3-m-arrow); }
+    .arrows svg { width: var(--b3-m-arrow-icon); height: var(--b3-m-arrow-icon); }
+    h2, .lb-head h2 { font-size: var(--b3-m-title); }
+    .tabs { gap: var(--b3-m-gap); margin-top: var(--b3-m-tabs-top); }
+    .tabs button { --c: var(--b3-m-gap); padding: var(--b3-m-tab-y) var(--b3-m-tab-x); font-size: var(--b3-m-small); line-height: 1.11; }
+    .plan { gap: var(--b3-m-gap); font-size: var(--b3-m-label); line-height: 1.11; }
+    .info p { min-height: 0; font-size: var(--b3-m-text); line-height: var(--body-lh); }
+    .specs div { gap: var(--b3-m-spec-gap); font-size: var(--b3-m-value); line-height: 1; }
+    .specs span, .specs small { height: auto; }
+    .specs small { font-size: var(--b3-m-label); line-height: 1; }
+    .specs img { width: var(--b3-m-slash-w); height: var(--b3-m-slash-h); }
+    .cta { --c: var(--b3-m-cta-cut); width: 100%; height: var(--b3-m-cta); padding: 0; font-size: var(--b3-m-cta-size); letter-spacing: var(--tracking-text); line-height: 1.11; }
+
+    .lb-box { --c: var(--b3-16); width: var(--b3-m-popup); height: auto; padding: var(--b3-m-popup-pad); }
+    .lb-head { position: static; padding: 0 0 var(--b3-m-popup-pad); }
+    .lb-img { height: auto; }
+    /* Хрестик стоїть на вікні, врівень з його правим краєм; разом вони по центру екрана */
+    .lb-move { padding-top: var(--b3-m-close); }
+    .lb-close {
+      left: auto; right: 0; bottom: auto; top: 0; width: var(--b3-m-close); height: var(--b3-m-close);
+      clip-path: polygon(var(--c) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c));
+    }
+  }
+  @media (hover: none) {
+    .arrows button:hover { color: var(--color-text); }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.block3')!;
+  const all = (q: string) => [...root.querySelectorAll<HTMLElement>(q)];
+  const body = all('.body')[0], bgs = all('.bgp'), cards = all('.card'), wins = all('.window'), N = cards.length;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Фото вантажимо за екран до появи блоку, щоб галерея й картки перемикались без затримки
+  const loader = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    loader.disconnect();
+    root.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+  }, { rootMargin: '100% 0px' });
+  loader.observe(root);
+
+  // Попап плану: закривається хрестиком, Esc або кліком повз
+  const lb = document.querySelector<HTMLElement>('.block3-popup')!;
+  const lbClose = lb.querySelector<HTMLElement>('.lb-close')!, lbImg = lb.querySelector('img')!;
+  let opener: HTMLElement | null = null;
+  let closeTimer = 0;
+  async function openPlan(link: HTMLAnchorElement, from: HTMLElement | null) {
+    opener = from;
+    lb.querySelector('h2')!.textContent = link.dataset.name!;
+    lbImg.src = link.href;
+    try { await lbImg.decode(); } catch {} // картинка готова до початку анімації
+    clearTimeout(closeTimer);
+    lb.classList.remove('closing'); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
+    lbClose.focus({ preventScroll: true });
+  }
+  function closePlan() {
+    if (!lb.classList.contains('open')) return;
+    clearTimeout(closeTimer);
+    lb.classList.replace('open', 'closing'); lb.setAttribute('aria-hidden', 'true');
+    lbClose.blur(); opener?.focus({ preventScroll: true }); // opener є лише при відкритті з клавіатури
+    closeTimer = window.setTimeout(() => lb.classList.remove('closing'), 450);
+  }
+  lb.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (t.classList.contains('lb-bg') || t.closest('.lb-close')) closePlan();
+  });
+  lb.addEventListener('wheel', (e) => e.preventDefault(), { passive: false }); // сторінка під попапом не скролиться
+  addEventListener('keydown', (e) => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closePlan();
+    if (/^(Tab|Arrow|Page|Home|End)/.test(e.key)) e.preventDefault();
+  });
+
+  cards.forEach((c, i) => {
+    // Фото в картці й на фоні — однакові набори, перемикаються разом
+    const boxes = [c, bgs[i]].map((b) => ({
+      ext: [...b.querySelectorAll('img[data-set=ext]')], int: [...b.querySelectorAll('img[data-set=int]')],
+    }));
+    let set: 'ext' | 'int' = 'ext', n = 0;
+    const show = () => boxes.forEach((b) => [...b.ext, ...b.int].forEach((g) => g.classList.toggle('on', g === b[set][n])));
+    c.addEventListener('click', (e) => {
+      const target = e.target as Element;
+      const pl = target.closest<HTMLAnchorElement>('.plan');
+      if (pl) { e.preventDefault(); openPlan(pl, e.detail === 0 ? pl : null); }
+      const t = target.closest<HTMLElement>('.tabs button'), d = target.closest<HTMLElement>('.arrows button');
+      if (t) {
+        if (t.dataset.v === set) return;
+        set = t.dataset.v as 'ext' | 'int'; n = 0; show();
+        c.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+      }
+      if (d) { const len = boxes[0][set].length; n = (n + Number(d.dataset.dir) + len) % len; show(); }
+    });
+  });
+
+  // Масштаб іде, поки блок заїжджає знизу, далі дім перемикається за порогом скролу
+  const START = 0.633; // початковий масштаб
+  const css = getComputedStyle(root);
+  const STEP = Number(css.getPropertyValue('--b3-step')), HOLD = Number(css.getPropertyValue('--b3-hold')); // у висотах екрана
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  if (!reduce) root.classList.add('curtain');
+  let active = -1, z: number | null = null, sm: number | null = null, last = 0, prev = '';
+  function frame(time = 0) {
+    requestAnimationFrame(frame);
+    const k = 1 - Math.exp(-(time - last) / 90); last = time; // згладжування за часом, не за кадрами
+    const vh = innerHeight, r = root.getBoundingClientRect(), sc = -r.top / vh;
+    const target = reduce ? 1 : clamp((0.96 - r.top / vh) / 0.9);
+    const key = `${r.top}|${vh}|${innerWidth}`;
+    if (key === prev && z === target && sm === sc) return;
+    prev = key;
+    const pos = sm = sm === null || Math.abs(sc - sm) < 0.0005 ? sc : sm + (sc - sm) * k;
+    z = z === null || Math.abs(target - z) < 0.0005 ? target : z + (target - z) * k;
+    body.style.transform = z < 1 ? `scale(${START + (1 - START) * z})` : 'none';
+    const x = clamp(1 - r.bottom / vh); // блок їде геть
+    const far = vh - cards[0].offsetTop; // картка стартує рівно під екраном
+    const e = (i: number) => (i === 0 ? 1 : i >= N ? 0 : clamp((pos - HOLD - (i - 1) * (STEP + HOLD)) / STEP));
+    let now = 0;
+    for (let i = 0; i < N; i++) {
+      const p = e(i);
+      if (p >= 0.5) now = i; // фон м'яко міняється, коли картка на півдорозі
+      cards[i].style.transform = `translate3d(0,${(1 - p) * far}px,0)`;
+      cards[i].style.visibility = p > 0 && e(i + 1) < 1 ? 'visible' : 'hidden';
+    }
+    // Як у Блоці 2: шторка стартує, коли верх фото на 80% висоти екрана; один раз
+    cards.forEach((c, i) => { if (!c.classList.contains('shown') && wins[i].getBoundingClientRect().top < vh * 0.8) c.classList.add('shown'); });
+    if (now !== active) { active = now; bgs.forEach((el, i) => el.classList.toggle('on', i === now)); }
+    bgs[N - 1].style.transform = x ? `translate3d(0,${x * 40}vh,0)` : 'none';
+  }
+  frame();
+</script>

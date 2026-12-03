@@ -1,0 +1,50 @@
+{
+  "seo": {
+    "title": "Hauson",
+    "description": "Опис сайту для пошуку і соцмереж, 140–160 символів.",
+    "ogImage": "/images/og-image.jpg"
+  },
+  "header": {
+    "logo": "Hauson",
+    "logoIcon": "/images/logo.svg",
+    "nav": [
+      {
+        "label": "home",
+        "href": "#block-1"
+      },
+      {
+        "label": "advantages",
+        "href": "#block-2"
+      },
+      {
+        "label": "models",
+        "href": "#block-3"
+      },
+      {
+        "label": "projects",
+        "href": "#block-4"
+      },
+      {
+        "label": "catalog",
+        "href": "#block-5"
+      },
+      {
+        "label": "contacts",
+        "href": "#block-6"
+      }
+    ]
+  },
+  "contacts": {
+    "phone": "+38 095 456 2323",
+    "email": "info@hauson.com",
+    "address": "dnipro, shevchenko 100a"
+  },
+  "footer": {
+    "privacy": "privacy policy",
+    "privacyHref": "/privacy/",
+    "developer": "/images/bordburo.svg",
+    "developerAlt": "BordBuro®",
+    "developerHref": "https://www.instagram.com/bordiuhovcreates/",
+    "developerText": "website by"
+  }
+}

@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import privacy from '../content/privacy.json';
+import settings from '../content/settings.json';
+const { phone, email, address } = settings.contacts;
+---
+<Base title={`${privacy.title} — ${settings.header.logo}`} description={privacy.intro} noindex>
+  <Header />
+  <main class="privacy" lang="en">
+    <h1>{privacy.title} <span class="title-slash">{privacy.titleMark}</span></h1>
+    <div class="text">
+      <p class="updated">{privacy.updated}</p>
+      <p>{privacy.intro}</p>
+      {privacy.sections.map((s) => (
+        <section>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+        </section>
+      ))}
+      <section>
+        <h2>{privacy.contactsTitle}</h2>
+        <p>{privacy.contactsText}</p>
+        <p class="contacts">
+          <a class="u-link" href={`mailto:${email}`}>{email}</a><br />
+          <a class="u-link" href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a><br />
+          {address}
+        </p>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .privacy { padding: var(--space-6) var(--gutter); font-size: var(--body-size); line-height: var(--privacy-lh); letter-spacing: var(--tracking-body); }
+  h1 {
+    position: relative; top: var(--text-shift); margin-left: var(--title-edge-p); margin-bottom: var(--space-5);
+    font-size: var(--h2-size); line-height: var(--h2-lh); letter-spacing: var(--tracking-heading); white-space: nowrap;
+  }
+  .text { width: var(--privacy-width); display: grid; gap: var(--space-3); }
+  p { white-space: pre-line; text-wrap: wrap; }
+  .updated { color: var(--color-text-muted); }
+  section { margin-top: var(--space-3); }
+  h2 { margin-bottom: var(--space-2); font-size: var(--logo-size); line-height: var(--body-lh); letter-spacing: var(--tracking-lead); }
+  .contacts { margin-top: var(--space-2); white-space: normal; }
+  /* Нижній відступ на телефоні дає підвал */
+  @media (max-width: 768px) { .privacy { padding-bottom: 0; } }
+</style>

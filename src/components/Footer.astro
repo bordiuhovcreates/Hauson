@@ -1,0 +1,48 @@
+---
+// Підвал (Figma 0:249)
+import settings from '../content/settings.json';
+import { url } from '../lib/url';
+const { header, footer } = settings;
+---
+<footer class="footer">
+  <a href={url('/')} class="logo">
+    {header.logoIcon && <img src={url(header.logoIcon)} alt="" width="25" height="25" loading="lazy" />}
+    <span>{header.logo}</span>
+  </a>
+  {footer.privacyHref
+    ? <a class="privacy u-link" href={url(footer.privacyHref)}>{footer.privacy}</a>
+    : <span class="privacy privacy--soon">{footer.privacy}</span>}
+  {footer.developerHref
+    ? <a class="developer" href={footer.developerHref} target="_blank" rel="noopener"><span>{footer.developerText}</span><img src={url(footer.developer)} alt={footer.developerAlt} width="135" height="23" loading="lazy" /></a>
+    : <span class="developer"><span>{footer.developerText}</span><img src={url(footer.developer)} alt={footer.developerAlt} width="135" height="23" loading="lazy" /></span>}
+</footer>
+
+<style>
+  .footer {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: var(--footer-height);
+    margin-top: var(--space-5); margin-bottom: var(--footer-bottom); padding-inline: var(--gutter); white-space: nowrap;
+  }
+  .logo { justify-self: start; display: flex; align-items: center; gap: var(--logo-gap); font-size: var(--logo-size); letter-spacing: var(--tracking-text); }
+  .logo img { width: var(--logo-icon); height: var(--logo-icon); }
+  /* Усе по центру знака логотипа, як у шапці */
+  .logo span { position: relative; top: var(--header-text-shift); }
+  .privacy {
+    position: relative; top: var(--footer-privacy-shift); font-size: var(--caption-size); line-height: 1; letter-spacing: var(--tracking-lead);
+  }
+  /* Сторінки ще немає: курсор-заборона */
+  .privacy--soon { cursor: var(--cursor-soon); }
+  /* Текст і логотип розробника на одній базовій лінії */
+  .developer {
+    position: relative; top: var(--footer-developer-shift); justify-self: end; display: flex; align-items: baseline; gap: var(--footer-developer-gap);
+    font-size: var(--feature-size); line-height: var(--body-lh); letter-spacing: var(--tracking-lead); transition: opacity var(--duration) var(--ease);
+  }
+  a.developer:hover { opacity: 0.7; }
+  .developer img { position: relative; top: var(--footer-developer-base); width: auto; height: var(--footer-developer-height); }
+
+  /* Мобільна версія (Figma 37:156): усе по центру в колонку */
+  @media (max-width: 768px) {
+    .footer { grid-template-columns: minmax(0, 1fr); justify-items: center; height: auto; row-gap: var(--footer-m-gap); margin-top: var(--footer-m-top); }
+    .logo, .developer { justify-self: center; }
+    .privacy, .developer { top: 0; }
+  }
+</style>

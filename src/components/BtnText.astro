@@ -1,0 +1,5 @@
+---
+// Напис кнопки: при наведенні перекочується донизу разом зі шторкою (стилі — .btn-fill у global.css)
+const { text } = Astro.props;
+---
+<span class="btn__text"><span class="btn__roll" data-text={text}>{text}</span></span>

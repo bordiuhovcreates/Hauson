@@ -1,0 +1,106 @@
+---
+import BtnText from './BtnText.astro';
+// Форма заявки. Надсилає дані в Google Apps Script, звідти — у Telegram і Google-таблицю.
+// Адреса скрипта: FORM_ENDPOINT у файлі site.config.mjs.
+import { FORM_ENDPOINT } from '../../site.config.mjs';
+import { url } from '../lib/url';
+import home from '../content/home.json';
+const { contacts } = home;
+
+interface Props {
+  service?: string; // назва форми в заявці: «Контакти», «Попап»…
+}
+const { service = 'Контакти' } = Astro.props;
+---
+<form class="lead-form" data-lead-form data-endpoint={FORM_ENDPOINT} data-thanks={url('thanks/')} data-error-fields={contacts.errorFields} data-error-send={contacts.errorSend} novalidate>
+  <label class="lead-form__field">
+    <span class="visually-hidden">{contacts.namePlaceholder}</span>
+    <input type="text" name="name" placeholder={contacts.namePlaceholder} autocomplete="name" required />
+  </label>
+  <label class="lead-form__field">
+    <span class="visually-hidden">{contacts.phonePlaceholder}</span>
+    <input type="tel" name="phone" placeholder={contacts.phonePlaceholder} autocomplete="tel" inputmode="tel" required />
+  </label>
+  <input type="hidden" name="service" value={service} />
+  <!-- Поле-пастка від спаму: людина його не бачить -->
+  <input type="text" name="website" class="lead-form__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <button type="submit" class="btn"><BtnText text={contacts.button} /></button>
+  <p class="lead-form__consent">{contacts.consent}</p>
+  <p class="lead-form__error" role="alert" hidden></p>
+</form>
+
+<style>
+  .lead-form { display: grid; position: relative; }
+  .lead-form__field { display: block; margin-bottom: var(--pp-gap); }
+  .lead-form input:not([type='hidden'], .lead-form__trap) {
+    display: block; width: 100%; height: var(--pp-field); padding: 0 var(--pp-field-pad);
+    border: 1px solid transparent; border-radius: 0; background: var(--pp-field-bg); outline: 0;
+    font-size: var(--pp-text); letter-spacing: var(--tracking-body); transition: border-color var(--duration);
+  }
+  .lead-form input::placeholder { color: var(--pp-placeholder); opacity: 1; }
+  .lead-form input:not([type='hidden'], .lead-form__trap):focus { border-color: var(--pp-line); }
+  .lead-form input:not([type='hidden'], .lead-form__trap)[aria-invalid='true'] { border-color: var(--pp-error); }
+  .lead-form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .lead-form .btn {
+    --x: var(--pp-cut-x); --y: var(--pp-cut-y); min-width: 0; width: 100%; height: var(--pp-button); font-size: var(--pp-button-text);
+    clip-path: polygon(var(--x) 0, 100% 0, 100% calc(100% - var(--y)), calc(100% - var(--x)) 100%, 0 100%, 0 var(--y));
+  }
+  .lead-form__consent, .lead-form__error {
+    font-size: var(--pp-small); line-height: var(--body-lh); letter-spacing: var(--tracking-body); text-align: center; white-space: nowrap;
+  }
+  .lead-form__consent { margin-top: var(--pp-consent-top); color: var(--pp-consent); }
+  .lead-form__error { position: absolute; top: 100%; left: 0; right: 0; margin-top: calc(var(--pp-gap) / 2); color: var(--pp-error); }
+  @media (max-width: 768px) {
+    .lead-form__consent, .lead-form__error { white-space: normal; }
+  }
+  .lead-form button[disabled] { opacity: 0.6; pointer-events: none; }
+</style>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-lead-form]');
+
+  forms.forEach((form) => {
+    const error = form.querySelector<HTMLElement>('.lead-form__error')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    const showError = (text: string) => { error.textContent = text; error.hidden = false; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.hidden = true;
+
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const name = (data.name || '').trim();
+      const phone = (data.phone || '').trim();
+
+      form.querySelector('[name="name"]')!.setAttribute('aria-invalid', String(!name));
+      const phoneOk = phone.replace(/\D/g, '').length >= 9;
+      form.querySelector('[name="phone"]')!.setAttribute('aria-invalid', String(!phoneOk));
+      if (!name || !phoneOk) return showError(form.dataset.errorFields!);
+
+      const endpoint = form.dataset.endpoint;
+      // Адреси немає (демо для портфоліо): заявка нікуди не йде, одразу сторінка подяки
+      if (!endpoint) {
+        window.location.href = form.dataset.thanks!;
+        return;
+      }
+
+      button.disabled = true;
+      try {
+        // text/plain — щоб браузер не блокував запит до Google (CORS)
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...data, name, phone }),
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Помилка');
+        window.location.href = form.dataset.thanks!;
+      } catch (err) {
+        console.error(err);
+        showError(form.dataset.errorSend!);
+        button.disabled = false;
+      }
+    });
+  });
+</script>

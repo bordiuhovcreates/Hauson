@@ -1,0 +1,133 @@
+---
+// Блок 2 — «built with purpose» (Figma 0:59)
+import home from '../content/home.json';
+import settings from '../content/settings.json';
+import { url } from '../lib/url';
+const { purpose } = home;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+<section class="block2" id="block-2">
+  <div class="block2__top">
+    <h2 class="block2__title" data-anim="fade-up">
+      <span class="block2__line">{purpose.title} <span class="title-slash">{purpose.titleMark}</span></span>
+      <span class="block2__line block2__line--second">{purpose.titleSecond}</span>
+    </h2>
+    <div class="block2__lead" data-anim="fade-up">
+      <p>{purpose.lead}</p>
+      <img src={url(settings.header.logoIcon)} alt="" width="25" height="25" loading="lazy" />
+    </div>
+  </div>
+
+  <div class="block2__grid">
+    {purpose.items.map((item, i) => (
+      <article class={`block2__item block2__item--${i + 1}`} data-anim="fade-up" data-delay="0.3">
+        <div class="block2__head">
+          <h3>{item.title}</h3>
+          <span>{num(i)}</span>
+        </div>
+        <p>{item.text}</p>
+      </article>
+    ))}
+    {purpose.photos.map((photo, i) => (
+      <div class={`block2__photo block2__photo--${i + 1}`} data-reveal="curtain" data-delay={i % 2 ? 0.15 : 0}>
+        {photo.image && <img data-parallax="soft" src={url(photo.image)} alt={photo.alt} width="1280" height="806" loading="lazy" />}
+      </div>
+    ))}
+    {purpose.pattern && <img class="block2__pattern" src={url(purpose.pattern)} alt="" width="300" height="300" loading="lazy" />}
+    <div class="block2__stat">
+      <span class="block2__number" data-drum>{purpose.stat.number}</span>
+      <p>{purpose.stat.label}</p>
+    </div>
+    <p class="block2__cta" data-anim="fade-up">{purpose.cta}</p>
+  </div>
+</section>
+
+<style>
+  .block2 { padding: var(--b2-top) var(--gutter) 0; letter-spacing: var(--tracking-body); }
+  .block2 :is(p, h3, .block2__line, .block2__number, .block2__head span) { position: relative; top: var(--text-shift); }
+
+  .block2__top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: var(--space-6);
+  }
+  .block2__title {
+    display: grid; gap: var(--space-title); font-size: var(--h2-size); line-height: var(--h2-lh);
+    letter-spacing: var(--tracking-heading); white-space: nowrap;
+  }
+  .block2__line { display: block; margin-left: var(--title-edge); }
+  .block2__line--second { margin-left: calc(var(--b2-col-1) + var(--title-edge-d)); }
+  .block2__lead { display: flex; justify-content: space-between; align-items: flex-start; flex: none; width: var(--line-width); }
+  .block2__lead p {
+    width: var(--b2-lead-text); font-size: var(--body-size); line-height: var(--body-lh);
+    text-align: justify; text-wrap: wrap; letter-spacing: var(--tracking-lead);
+  }
+  .block2__lead img { width: var(--logo-icon); height: var(--logo-icon); }
+
+  .block2__grid {
+    display: grid; row-gap: var(--b2-row-gap);
+    grid-template-columns: var(--b2-col-1) var(--b2-photo-width) var(--b2-photo-width) 1fr;
+    grid-template-rows: repeat(4, var(--b2-photo-height));
+  }
+
+  .block2__item { display: flex; gap: var(--space-2); align-items: flex-start; align-self: end; }
+  .block2__head { display: grid; gap: var(--space-0); flex: none; width: var(--b2-head-width); }
+  .block2__head h3 { font-size: var(--body-size); line-height: var(--body-lh); font-weight: var(--weight-medium); white-space: pre-line; text-wrap: wrap; }
+  .block2__head span { font-size: var(--label-size); line-height: var(--body-lh); font-weight: var(--weight-medium); color: var(--color-accent); }
+  .block2__item p { flex: none; width: var(--b2-text-width); font-size: var(--feature-size); line-height: var(--text-lh); text-wrap: wrap; }
+  .block2__item--1 { grid-area: 1 / 1; }
+  .block2__item--2 { grid-area: 1 / 3 / 2 / 5; margin-left: var(--b2-item-offset); }
+  .block2__item--3 { grid-area: 2 / 4; justify-self: end; width: var(--line-width); align-self: stretch; flex-direction: column; justify-content: space-between; }
+  .block2__item--4 { grid-area: 3 / 1; }
+  .block2__item--5 { grid-area: 3 / 3 / 4 / 5; margin-left: var(--b2-item-offset); }
+
+  .block2__photo { position: relative; overflow: hidden; background: var(--color-bg-gray); }
+  /* Фото вище за рамку: запас для паралаксу */
+  .block2__photo img {
+    position: absolute; left: 0; top: calc(var(--parallax-soft) * -1); width: 100%;
+    height: calc(100% + var(--parallax-soft) * 2); object-fit: cover; will-change: transform;
+  }
+  .block2__photo--1 { grid-area: 1 / 2; }
+  .block2__photo--2 { grid-area: 2 / 3; }
+  .block2__photo--3 { grid-area: 3 / 2; }
+  .block2__photo--4 { grid-area: 4 / 3; }
+  .block2__pattern { grid-area: 2 / 2; width: var(--b2-photo-height); height: var(--b2-photo-height); }
+
+  .block2__stat { grid-area: 4 / 1; align-self: end; display: grid; gap: var(--space-0); letter-spacing: var(--tracking-heading); font-weight: var(--weight-medium); }
+  .block2__number { font-size: var(--h3-size); line-height: var(--h3-lh); color: var(--color-accent); }
+  .block2__stat p { font-size: var(--stat-size); line-height: var(--h3-lh); white-space: pre-line; text-wrap: wrap; }
+  .block2__cta {
+    grid-area: 4 / 4; align-self: end; justify-self: end; width: var(--line-width); left: var(--title-edge); white-space: pre-line; text-wrap: wrap;
+    font-size: var(--h3-size); line-height: var(--h3-lh); font-weight: var(--weight-medium); letter-spacing: var(--tracking-heading);
+  }
+
+  /* Мобільна версія (Figma 25:8): фото і текст під ним по черзі */
+  @media (max-width: 768px) {
+    .block2__top { display: block; margin-bottom: var(--b2-lead-bottom); }
+    .block2__lead { width: auto; margin: var(--b2-lead-top) 0 0 var(--b2-col-1); }
+    .block2__grid { grid-template-columns: auto auto; grid-template-rows: none; row-gap: 0; }
+    .block2__grid > * { grid-area: auto; grid-column: 1 / -1; }
+    .block2__grid > .block2__photo { height: var(--b2-photo-height); }
+    .block2__grid > .block2__pattern { width: 100%; height: auto; }
+    .block2__grid > .block2__item {
+      width: auto; margin: var(--b2-item-top) 0 var(--b2-item-bottom); display: block; align-self: start; justify-self: stretch;
+    }
+    .block2__head { width: auto; }
+    .block2__head h3 { white-space: normal; }
+    .block2__item p { width: auto; margin-top: var(--b2-text-top); }
+    .block2__photo--1 { order: 1; } .block2__item--1 { order: 2; }
+    .block2__photo--2 { order: 3; } .block2__item--2 { order: 4; }
+    .block2__photo--3 { order: 5; } .block2__item--3 { order: 6; }
+    .block2__photo--4 { order: 7; } .block2__item--4 { order: 8; }
+    .block2__pattern { order: 9; } .block2__item--5 { order: 10; }
+    .block2__grid > .block2__stat { order: 11; grid-column: 1; margin-top: var(--b2-stat-top); }
+    .block2__number { font-size: var(--b2-number-size); }
+    .block2__grid > .block2__cta { order: 12; grid-column: 2; left: 0; width: auto; text-align: right; font-size: var(--b2-cta-size); }
+  }
+  /* Планшет: фото зліва, текст справа */
+  @media (min-width: 600px) and (max-width: 768px) {
+    .block2__grid { grid-template-columns: 1fr 1fr; gap: var(--b2-item-bottom) var(--gutter); }
+    .block2__grid > :is(.block2__photo, .block2__pattern) { grid-column: 1; }
+    .block2__grid > .block2__item { grid-column: 2; margin: 0; align-self: center; }
+    .block2__grid > .block2__stat { margin-top: 0; }
+  }
+</style>
